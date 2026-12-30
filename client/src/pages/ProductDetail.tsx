@@ -43,7 +43,7 @@ export default function ProductDetail() {
           <img
             src={product.image}
             alt={product.name}
-            className="aspect-[3/4] w-full object-cover"
+            className="aspect -[3/4] w-full object-cover"
           />
           {product.badge && (
             <span className="absolute left-4 top-4 rounded bg-[#94651f] px-3 py-1.5 text-sm font-medium text-white">
