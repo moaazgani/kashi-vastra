@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Button from '../components/ui/Button'
-import { products } from './data/products'
+import useCart from '../hooks/useCart'
+import { products } from '../data/products'
 
 const priceFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -10,6 +11,7 @@ const priceFormatter = new Intl.NumberFormat('en-IN', {
 
 export default function ProductDetail() {
   const { id } = useParams()
+  const { addItem } = useCart()
   const product = products.find((item) => item.id === id)
 
   if (!product) {
@@ -84,7 +86,9 @@ export default function ProductDetail() {
               </div>
             </dl>
           </section>
-          <Button type="button">Add to cart</Button>
+          <Button type="button" onClick={() => addItem(product.id)}>
+            Add to cart
+          </Button>
         </div>
       </div>
     </section>

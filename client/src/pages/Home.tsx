@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import ProductGrid from '../components/product/ProductGrid'
 import Button from '../components/ui/Button'
 import { PRODUCT_CATEGORIES } from '../types/product'
-import { products } from './data/products'
+import { products } from '../data/products'
 
 export default function Home() {
   const navigate = useNavigate()

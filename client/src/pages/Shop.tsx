@@ -2,7 +2,7 @@ import { useSearchParams } from 'react-router-dom'
 import CategoryFilter from '../components/product/CategoryFilter'
 import ProductGrid from '../components/product/ProductGrid'
 import { PRODUCT_CATEGORIES, type Category } from '../types/product'
-import { products } from './data/products'
+import { products } from '../data/products'
 
 export default function Shop() {
   const [searchParams, setSearchParams] = useSearchParams()
