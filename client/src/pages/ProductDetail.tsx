@@ -1,5 +1,92 @@
+import { Link, useParams } from 'react-router-dom'
+import Button from '../components/ui/Button'
+import { products } from './data/products'
+
+const priceFormatter = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0,
+})
+
 export default function ProductDetail() {
+  const { id } = useParams()
+  const product = products.find((item) => item.id === id)
+
+  if (!product) {
+    return (
+      <section className="space-y-6">
+        <Link
+          to="/shop"
+          className="inline-flex text-sm font-medium text-[#94651f] underline underline-offset-4"
+        >
+          Back to shop
+        </Link>
+        <p className="text-[#4b3718]" role="status">
+          Product not found
+        </p>
+      </section>
+    )
+  }
+
   return (
-    <h1 className="text-2xl font-semibold text-[#94651f]">Product details</h1>
+    <section className="space-y-6">
+      <Link
+        to="/shop"
+        className="inline-flex text-sm font-medium text-[#94651f] underline underline-offset-4"
+      >
+        Back to shop
+      </Link>
+      <div className="grid gap-8 md:grid-cols-2 md:items-start">
+        <div className="relative overflow-hidden rounded-lg bg-[#f2e1ba]">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="aspect-[3/4] w-full object-cover"
+          />
+          {product.badge && (
+            <span className="absolute left-4 top-4 rounded bg-[#94651f] px-3 py-1.5 text-sm font-medium text-white">
+              {product.badge}
+            </span>
+          )}
+        </div>
+        <div className="space-y-4 pb-20 md:pb-0">
+          <p className="text-sm font-medium text-[#94651f]">
+            {product.category}
+          </p>
+          <h1 className="text-2xl font-semibold text-[#4b3718] sm:text-3xl">
+            {product.name}
+          </h1>
+          <p className="text-[#4b3718]">Color: {product.color}</p>
+          <p className="text-xl font-semibold text-[#94651f]">
+            {priceFormatter.format(product.price)}
+          </p>
+          <p className="leading-relaxed text-[#4b3718]">{product.description}</p>
+          <section className="space-y-3 border-t border-[#f2e1ba] pt-4">
+            <h2 className="text-lg font-semibold text-[#94651f]">
+              Product details
+            </h2>
+            <dl className="space-y-3 text-sm">
+              <div>
+                <dt className="font-medium text-[#94651f]">Fabric</dt>
+                <dd className="text-[#4b3718]">{product.fabric}</dd>
+              </div>
+              <div>
+                <dt className="font-medium text-[#94651f]">Weave</dt>
+                <dd className="text-[#4b3718]">{product.weave}</dd>
+              </div>
+              <div>
+                <dt className="font-medium text-[#94651f]">Length</dt>
+                <dd className="text-[#4b3718]">{product.length}</dd>
+              </div>
+              <div>
+                <dt className="font-medium text-[#94651f]">Care</dt>
+                <dd className="text-[#4b3718]">{product.care}</dd>
+              </div>
+            </dl>
+          </section>
+          <Button type="button">Add to cart</Button>
+        </div>
+      </div>
+    </section>
   )
 }
