@@ -8,7 +8,7 @@ interface HomeHeroProps {
 
 export default function HomeHero(_props: HomeHeroProps) {
   return (
-    <section className="mx-auto grid w-full max-w-[1440px] grid-cols-1 overflow-hidden border-y border-[var(--line)] bg-[var(--cream)] lg:h-[560px] lg:grid-cols-2">
+    <section className="mx-auto grid w-full max-w-[1440px] grid-cols-1 overflow-visible border-y border-[var(--line)] bg-[var(--cream)] lg:h-[560px] lg:grid-cols-2 lg:overflow-hidden">
       <div className="flex flex-col items-center justify-center px-5 py-8 text-center sm:px-10 lg:items-start lg:px-12 lg:py-8 lg:text-left">
         <p className="flex items-center justify-center gap-3 text-sm font-semibold text-[var(--warm)] md:text-base lg:justify-start">
           <span className="h-px w-9 bg-[var(--gold)]" aria-hidden="true" />
@@ -36,7 +36,7 @@ export default function HomeHero(_props: HomeHeroProps) {
           </svg>
         </Link>
       </div>
-      <div className="relative aspect-[5/4] min-h-[250px] bg-[var(--cream)] sm:min-h-[360px] lg:aspect-auto lg:h-full lg:min-h-0">
+      <div className="relative -mx-4 aspect-[5/4] min-h-[250px] w-[calc(100%+2rem)] bg-[var(--cream)] sm:mx-0 sm:min-h-[360px] sm:w-auto lg:aspect-auto lg:h-full lg:min-h-0">
         <ProductImage
           src={heroImage}
           alt="Banarasi saree from the collection"

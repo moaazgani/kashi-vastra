@@ -7,7 +7,6 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-brand">
-        <span className="brand-mark">◆</span>
         <h2>KASHI VASTRA</h2>
         <p>Banarasi sarees from Varanasi.</p>
       </div>
