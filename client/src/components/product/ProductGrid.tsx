@@ -3,9 +3,31 @@ import ProductCard from './ProductCard'
 
 interface ProductGridProps {
   products: Product[]
+  loading?: boolean
+  error?: string | null
 }
 
-export default function ProductGrid({ products }: ProductGridProps) {
+export default function ProductGrid({
+  products,
+  loading = false,
+  error = null,
+}: ProductGridProps) {
+  if (loading) {
+    return (
+      <p className="py-12 text-center text-[#94651f]" role="status">
+        Loading sarees...
+      </p>
+    )
+  }
+
+  if (error !== null) {
+    return (
+      <p className="py-12 text-center text-[#94651f]" role="alert">
+        Unable to load sarees: {error}
+      </p>
+    )
+  }
+
   if (products.length === 0) {
     return (
       <p className="py-12 text-center text-[#94651f]" role="status">

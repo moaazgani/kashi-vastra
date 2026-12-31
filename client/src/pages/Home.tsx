@@ -1,11 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom'
 import ProductGrid from '../components/product/ProductGrid'
 import Button from '../components/ui/Button'
+import { useProducts } from '../hooks/useProducts'
 import { PRODUCT_CATEGORIES } from '../types/product'
-import { products } from '../data/products'
 
 export default function Home() {
   const navigate = useNavigate()
+  const { products, loading, error } = useProducts()
 
   return (
     <div className="space-y-12 sm:space-y-16">
@@ -51,7 +52,11 @@ export default function Home() {
         <h2 className="text-2xl font-semibold text-[#94651f]">
           Featured sarees
         </h2>
-        <ProductGrid products={products.slice(0, 4)} />
+        <ProductGrid
+          products={products.slice(0, 4)}
+          loading={loading}
+          error={error}
+        />
       </section>
     </div>
   )

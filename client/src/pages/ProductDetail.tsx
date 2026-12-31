@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Button from '../components/ui/Button'
+import { useProduct } from '../hooks/useProducts'
 import useCart from '../hooks/useCart'
-import { products } from '../data/products'
 
 const priceFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -12,7 +12,34 @@ const priceFormatter = new Intl.NumberFormat('en-IN', {
 export default function ProductDetail() {
   const { id } = useParams()
   const { addItem } = useCart()
-  const product = products.find((item) => item.id === id)
+  const { product, loading, error, retry } = useProduct(id)
+
+  if (loading || error !== null) {
+    return (
+      <section className="space-y-6">
+        <Link
+          to="/shop"
+          className="inline-flex text-sm font-medium text-[#94651f] underline underline-offset-4"
+        >
+          Back to shop
+        </Link>
+        {loading ? (
+          <p className="text-[#4b3718]" role="status">
+            Loading saree...
+          </p>
+        ) : (
+          <div className="space-y-3">
+            <p className="text-[#4b3718]" role="alert">
+              Unable to load saree: {error}
+            </p>
+            <Button type="button" variant="outline" onClick={retry}>
+              Try again
+            </Button>
+          </div>
+        )}
+      </section>
+    )
+  }
 
   if (!product) {
     return (

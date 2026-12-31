@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/ui/Button'
+import { useProducts } from '../hooks/useProducts'
 import useCart from '../hooks/useCart'
-import { products } from '../data/products'
 
 const priceFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -11,6 +11,10 @@ const priceFormatter = new Intl.NumberFormat('en-IN', {
 
 export default function Cart() {
   const { items, removeItem, updateQuantity } = useCart()
+  const { products, loading, error, retry } = useProducts(
+    undefined,
+    items.length > 0,
+  )
 
   if (items.length === 0) {
     return (
@@ -27,17 +31,45 @@ export default function Cart() {
     )
   }
 
+  if (loading || error !== null) {
+    return (
+      <section className="space-y-4">
+        <h1 className="text-2xl font-semibold text-[#94651f]">Your cart</h1>
+        {loading ? (
+          <p className="text-[#4b3718]" role="status">
+            Loading cart items...
+          </p>
+        ) : (
+          <>
+            <p className="text-[#4b3718]" role="alert">
+              Unable to load cart items: {error}
+            </p>
+            <Button type="button" variant="outline" onClick={retry}>
+              Try again
+            </Button>
+          </>
+        )}
+      </section>
+    )
+  }
+
+  const productsById = new Map(products.map((product) => [product.id, product]))
   const total = items.reduce((sum, item) => {
-    const product = products.find((entry) => entry.id === item.productId)
+    const product = productsById.get(item.productId)
     return product ? sum + product.price * item.quantity : sum
   }, 0)
 
   return (
     <section className="space-y-6 pb-20 md:pb-0">
       <h1 className="text-2xl font-semibold text-[#94651f]">Your cart</h1>
+      {products.length === 0 && (
+        <p className="text-[#4b3718]" role="status">
+          Products in your cart are unavailable.
+        </p>
+      )}
       <ul className="space-y-4">
         {items.map((item) => {
-          const product = products.find((entry) => entry.id === item.productId)
+          const product = productsById.get(item.productId)
 
           return (
             <li
