@@ -12,14 +12,15 @@ export interface ProductResponse {
   id: string
   name: string
   price: number
-  category: ProductCategory
-  color: string
-  image: string
-  description: string
-  fabric: string
-  weave: string
-  length: string
-  care: string
+  stock: number
+  category?: ProductCategory
+  color?: string
+  image?: string
+  description?: string
+  fabric?: string
+  weave?: string
+  length?: string
+  care?: string
   badge?: string
 }
 

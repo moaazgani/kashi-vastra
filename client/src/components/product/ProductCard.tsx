@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import ProductImage from './ProductImage'
 import type { Product } from '../../types/product'
 
 interface ProductCardProps {
@@ -18,7 +19,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       className="group block overflow-hidden rounded-lg border border-[#f2e1ba] bg-white transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94651f]"
     >
       <div className="relative aspect-[3/4] overflow-hidden bg-[#f2e1ba]">
-        <img
+        <ProductImage
           src={product.image}
           alt={product.name}
           className="h-full w-full object-cover transition-transform group-hover:scale-105"
@@ -30,13 +31,20 @@ export default function ProductCard({ product }: ProductCardProps) {
         )}
       </div>
       <div className="space-y-1.5 p-3 sm:p-4">
-        <p className="text-xs font-medium text-[#94651f]">{product.category}</p>
+        {product.category && (
+          <p className="text-xs font-medium text-[#94651f]">
+            {product.category}
+          </p>
+        )}
         <h2 className="line-clamp-2 text-sm font-medium text-[#4b3718] sm:text-base">
           {product.name}
         </h2>
         <p className="text-sm font-semibold text-[#94651f]">
           {priceFormatter.format(product.price)}
         </p>
+        {product.stock === 0 && (
+          <p className="text-sm font-medium text-red-700">Out of stock</p>
+        )}
       </div>
     </Link>
   )

@@ -39,14 +39,14 @@ enum PaymentStatus {
 }
 
 model User {
-  id           String    @id @default(uuid()) @db.Uuid
+  id           String   @id @default(uuid()) @db.Uuid
   name         String
-  email        String    @unique
+  email        String   @unique
   passwordHash String
-  role         UserRole  @default(CUSTOMER)
+  role         UserRole @default(CUSTOMER)
   orders       Order[]
-  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
-  updatedAt    DateTime  @updatedAt @db.Timestamptz(6)
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(6)
 }
 
 model Category {
@@ -63,21 +63,21 @@ model Product {
   id             String      @id @default(uuid()) @db.Uuid
   name           String
   slug           String      @unique
-  description    String
+  description    String?
   price          Int
-  category       String
-  color          String
-  image          String
-  fabric         String
-  weave          String
-  length         String
-  care           String
+  category       String?
+  color          String?
+  image          String?
+  fabric         String?
+  weave          String?
+  length         String?
+  care           String?
   badge          String?
   stock          Int         @default(0)
   images         String[]    @default([])
   isActive       Boolean     @default(true)
-  categoryId     String      @db.Uuid
-  categoryRecord Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  categoryId     String?     @db.Uuid
+  categoryRecord Category?   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   orderItems     OrderItem[]
   createdAt      DateTime    @default(now()) @db.Timestamptz(6)
   updatedAt      DateTime    @updatedAt @db.Timestamptz(6)

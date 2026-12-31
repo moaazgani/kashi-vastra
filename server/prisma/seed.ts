@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client'
+import type { ProductCategory } from '../src/types/product.js'
 
 const prisma = new PrismaClient()
 
@@ -6,15 +7,16 @@ interface SeedProduct {
   id: string
   name: string
   price: number
-  category: string
-  color: string
-  image: string
-  description: string
-  fabric: string
-  weave: string
-  length: string
-  care: string
+  category?: ProductCategory
+  color?: string
+  image?: string
+  description?: string
+  fabric?: string
+  weave?: string
+  length?: string
+  care?: string
   badge?: string
+  stock?: number
 }
 
 const products: SeedProduct[] = [
@@ -178,46 +180,51 @@ function categorySlug(category: string): string {
 
 async function seedProducts(): Promise<void> {
   for (const product of products) {
-    const category = await prisma.category.upsert({
-      where: { slug: categorySlug(product.category) },
-      update: { name: product.category },
-      create: {
-        name: product.category,
-        slug: categorySlug(product.category),
-      },
-    })
+    const category =
+      product.category === undefined
+        ? null
+        : await prisma.category.upsert({
+            where: { slug: categorySlug(product.category) },
+            update: { name: product.category },
+            create: {
+              name: product.category,
+              slug: categorySlug(product.category),
+            },
+          })
 
     await prisma.product.upsert({
       where: { slug: product.id },
       update: {
         name: product.name,
-        description: product.description,
+        description: product.description ?? null,
         price: product.price,
-        category: product.category,
-        color: product.color,
-        image: product.image,
-        fabric: product.fabric,
-        weave: product.weave,
-        length: product.length,
-        care: product.care,
-        badge: product.badge,
+        category: product.category ?? null,
+        color: product.color ?? null,
+        image: product.image ?? null,
+        fabric: product.fabric ?? null,
+        weave: product.weave ?? null,
+        length: product.length ?? null,
+        care: product.care ?? null,
+        badge: product.badge ?? null,
+        ...(product.stock === undefined ? {} : { stock: product.stock }),
         isActive: true,
-        categoryId: category.id,
+        categoryId: category?.id ?? null,
       },
       create: {
         slug: product.id,
         name: product.name,
-        description: product.description,
+        description: product.description ?? null,
         price: product.price,
-        category: product.category,
-        color: product.color,
-        image: product.image,
-        fabric: product.fabric,
-        weave: product.weave,
-        length: product.length,
-        care: product.care,
-        badge: product.badge,
-        categoryId: category.id,
+        category: product.category ?? null,
+        color: product.color ?? null,
+        image: product.image ?? null,
+        fabric: product.fabric ?? null,
+        weave: product.weave ?? null,
+        length: product.length ?? null,
+        care: product.care ?? null,
+        badge: product.badge ?? null,
+        stock: product.stock,
+        categoryId: category?.id ?? null,
       },
     })
   }

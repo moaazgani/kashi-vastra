@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/ui/Button'
+import ProductImage from '../components/product/ProductImage'
 import { useProducts } from '../hooks/useProducts'
 import useCart from '../hooks/useCart'
 
@@ -78,15 +79,17 @@ export default function Cart() {
             >
               {product ? (
                 <>
-                  <img
+                  <ProductImage
                     src={product.image}
                     alt={product.name}
                     className="h-32 w-24 rounded object-cover"
                   />
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="text-sm font-medium text-[#94651f]">
-                      {product.category}
-                    </p>
+                    {product.category && (
+                      <p className="text-sm font-medium text-[#94651f]">
+                        {product.category}
+                      </p>
+                    )}
                     <h2 className="font-semibold text-[#4b3718]">
                       {product.name}
                     </h2>

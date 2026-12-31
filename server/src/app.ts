@@ -4,6 +4,7 @@ import express from 'express'
 import helmet from 'helmet'
 import { env } from './config/env.js'
 import authRoutes from './routes/auth.routes.js'
+import adminProductsRoutes from './routes/admin-products.routes.js'
 import { errorHandler } from './middleware/error.middleware.js'
 import databaseRoutes from './routes/database.routes.js'
 import productsRoutes from './routes/products.routes.js'
@@ -21,6 +22,7 @@ app.get('/api/health', (_request, response) => {
 
 app.use('/api/database', databaseRoutes)
 app.use('/api/auth', authRoutes)
+app.use('/api/admin/products', adminProductsRoutes)
 app.use('/api/products', productsRoutes)
 app.use(errorHandler)
 

@@ -27,15 +27,36 @@ function isProduct(value: unknown): value is Product {
     typeof value.name === 'string' &&
     typeof value.price === 'number' &&
     Number.isSafeInteger(value.price) &&
-    isProductCategory(value.category) &&
-    typeof value.color === 'string' &&
-    typeof value.image === 'string' &&
-    typeof value.description === 'string' &&
-    typeof value.fabric === 'string' &&
-    typeof value.weave === 'string' &&
-    typeof value.length === 'string' &&
-    typeof value.care === 'string' &&
-    (value.badge === undefined || typeof value.badge === 'string')
+    typeof value.stock === 'number' &&
+    Number.isSafeInteger(value.stock) &&
+    value.stock >= 0 &&
+    (value.category === undefined ||
+      value.category === null ||
+      isProductCategory(value.category)) &&
+    (value.color === undefined ||
+      value.color === null ||
+      typeof value.color === 'string') &&
+    (value.image === undefined ||
+      value.image === null ||
+      typeof value.image === 'string') &&
+    (value.description === undefined ||
+      value.description === null ||
+      typeof value.description === 'string') &&
+    (value.fabric === undefined ||
+      value.fabric === null ||
+      typeof value.fabric === 'string') &&
+    (value.weave === undefined ||
+      value.weave === null ||
+      typeof value.weave === 'string') &&
+    (value.length === undefined ||
+      value.length === null ||
+      typeof value.length === 'string') &&
+    (value.care === undefined ||
+      value.care === null ||
+      typeof value.care === 'string') &&
+    (value.badge === undefined ||
+      value.badge === null ||
+      typeof value.badge === 'string')
   )
 }
 

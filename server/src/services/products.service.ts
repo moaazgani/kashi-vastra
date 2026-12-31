@@ -4,21 +4,22 @@ import {
   type ProductResponse,
 } from '../types/product.js'
 
-function toProductResponse(product: {
+export function toProductResponse(product: {
   slug: string
   name: string
   price: number
-  category: string
-  color: string
-  image: string
-  description: string
-  fabric: string
-  weave: string
-  length: string
-  care: string
+  stock: number
+  category: string | null
+  color: string | null
+  image: string | null
+  description: string | null
+  fabric: string | null
+  weave: string | null
+  length: string | null
+  care: string | null
   badge: string | null
 }): ProductResponse {
-  if (!isProductCategory(product.category)) {
+  if (product.category !== null && !isProductCategory(product.category)) {
     throw new Error(`Unknown product category: ${product.category}`)
   }
 
@@ -26,14 +27,17 @@ function toProductResponse(product: {
     id: product.slug,
     name: product.name,
     price: product.price,
-    category: product.category,
-    color: product.color,
-    image: product.image,
-    description: product.description,
-    fabric: product.fabric,
-    weave: product.weave,
-    length: product.length,
-    care: product.care,
+    stock: product.stock,
+    ...(product.category === null ? {} : { category: product.category }),
+    ...(product.color === null ? {} : { color: product.color }),
+    ...(product.image === null ? {} : { image: product.image }),
+    ...(product.description === null
+      ? {}
+      : { description: product.description }),
+    ...(product.fabric === null ? {} : { fabric: product.fabric }),
+    ...(product.weave === null ? {} : { weave: product.weave }),
+    ...(product.length === null ? {} : { length: product.length }),
+    ...(product.care === null ? {} : { care: product.care }),
     ...(product.badge === null ? {} : { badge: product.badge }),
   }
 }
@@ -42,6 +46,7 @@ const productSelection = {
   slug: true,
   name: true,
   price: true,
+  stock: true,
   category: true,
   color: true,
   image: true,
@@ -54,7 +59,7 @@ const productSelection = {
 } as const
 
 export async function getProducts(
-  category?: ProductResponse['category'],
+  category?: NonNullable<ProductResponse['category']>,
 ): Promise<ProductResponse[]> {
   const products = await prisma.product.findMany({
     where: { isActive: true, ...(category === undefined ? {} : { category }) },

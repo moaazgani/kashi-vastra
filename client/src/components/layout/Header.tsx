@@ -37,7 +37,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           to="/"
-          className="text-xl font-semibold tracking-tight text-[#94651f]"
+          className="shrink-0 whitespace-nowrap text-lg font-semibold tracking-tight text-[#94651f] sm:text-xl"
         >
           Kashi Vastra
         </Link>
@@ -52,7 +52,7 @@ export default function Header() {
             Cart ({itemCount})
           </NavLink>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 shrink items-center gap-1 sm:gap-2">
           {loading ? (
             <span className="text-sm text-[#94651f]" role="status">
               Checking session...
@@ -64,12 +64,15 @@ export default function Header() {
           ) : (
             <>
               {user.role === 'ADMIN' && (
-                <NavLink to="/admin" className={linkClass}>
+                <NavLink
+                  to="/admin"
+                  className="shrink-0 rounded px-2 py-2 text-sm font-medium text-[#94651f] transition-colors hover:bg-[#f2e1ba]"
+                >
                   Admin
                 </NavLink>
               )}
               <span
-                className="max-w-28 truncate text-sm font-medium text-[#4b3718] sm:max-w-40"
+                className="min-w-0 max-w-14 truncate text-xs font-medium text-[#4b3718] sm:max-w-40 sm:text-sm"
                 title={user.name}
               >
                 {user.name}
@@ -77,7 +80,7 @@ export default function Header() {
               <Button
                 type="button"
                 variant="text"
-                className="px-2 py-1 text-sm"
+                className="shrink-0 whitespace-nowrap px-2 py-1 text-xs sm:text-sm"
                 onClick={handleLogout}
                 disabled={loggingOut}
               >
