@@ -39,7 +39,17 @@ function getClientUrl(value: string | undefined): string {
   return url.origin
 }
 
+function getJwtSecret(value: string | undefined): string {
+  if (!value || Buffer.byteLength(value, 'utf8') < 32) {
+    throw new Error('JWT_SECRET must contain at least 32 bytes.')
+  }
+
+  return value
+}
+
 export const env = {
   port: getPort(process.env.PORT),
   clientUrl: getClientUrl(process.env.CLIENT_URL),
+  jwtSecret: getJwtSecret(process.env.JWT_SECRET),
+  isProduction: process.env.NODE_ENV === 'production',
 }
