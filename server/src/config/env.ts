@@ -51,5 +51,8 @@ export const env = {
   port: getPort(process.env.PORT),
   clientUrl: getClientUrl(process.env.CLIENT_URL),
   jwtSecret: getJwtSecret(process.env.JWT_SECRET),
+  cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME,
+  cloudinaryApiKey: process.env.CLOUDINARY_API_KEY,
+  cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET,
   isProduction: process.env.NODE_ENV === 'production',
 }

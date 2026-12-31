@@ -6,6 +6,7 @@ import {
   type Product,
   type ProductInput,
 } from '../../types/product'
+import ProductImagePicker from './ProductImagePicker'
 
 interface ProductFormProps {
   product?: Product | null
@@ -30,7 +31,6 @@ interface ProductFormValues {
 
 type OptionalTextKey =
   | 'color'
-  | 'image'
   | 'description'
   | 'fabric'
   | 'weave'
@@ -38,6 +38,7 @@ type OptionalTextKey =
   | 'care'
   | 'badge'
 type OptionalFieldKey = OptionalTextKey | 'category'
+type MissingFieldKey = OptionalFieldKey | 'image'
 type FieldErrors = Partial<Record<keyof ProductFormValues, string>>
 
 const optionalTextFields: {
@@ -46,7 +47,6 @@ const optionalTextFields: {
   maxLength: number
 }[] = [
   { key: 'color', label: 'Color', maxLength: 100 },
-  { key: 'image', label: 'Image URL (HTTPS)', maxLength: 2048 },
   { key: 'description', label: 'Description', maxLength: 5000 },
   { key: 'fabric', label: 'Fabric', maxLength: 150 },
   { key: 'weave', label: 'Weave', maxLength: 500 },
@@ -55,8 +55,9 @@ const optionalTextFields: {
   { key: 'badge', label: 'Badge', maxLength: 80 },
 ]
 
-const optionalFieldLabels: { key: OptionalFieldKey; label: string }[] = [
+const optionalFieldLabels: { key: MissingFieldKey; label: string }[] = [
   { key: 'category', label: 'Category' },
+  { key: 'image', label: 'Product photo' },
   ...optionalTextFields.map(({ key, label }) => ({ key, label })),
 ]
 
@@ -80,26 +81,15 @@ function initialValues(product?: Product | null): ProductFormValues {
 function initialEnabledFields(product?: Product | null): Set<OptionalFieldKey> {
   const enabled = new Set<OptionalFieldKey>()
   for (const { key } of optionalFieldLabels) {
+    if (key === 'image') {
+      continue
+    }
     const value = product?.[key]
     if (typeof value === 'string' && value.trim().length > 0) {
       enabled.add(key)
     }
   }
   return enabled
-}
-
-function isValidHttpsUrl(value: string): boolean {
-  try {
-    const url = new URL(value)
-    return (
-      url.protocol === 'https:' &&
-      url.hostname.length > 0 &&
-      url.username.length === 0 &&
-      url.password.length === 0
-    )
-  } catch {
-    return false
-  }
 }
 
 function validate(
@@ -136,8 +126,6 @@ function validate(
     const text = values[field.key].trim()
     if (text.length > field.maxLength) {
       errors[field.key] = `${field.label} must be ${field.maxLength} characters or fewer.`
-    } else if (field.key === 'image' && text.length > 0 && !isValidHttpsUrl(text)) {
-      errors.image = 'Enter a valid HTTPS image URL.'
     }
   }
 
@@ -157,6 +145,7 @@ export default function ProductForm({
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [requestError, setRequestError] = useState<string | null>(null)
   const [missingFields, setMissingFields] = useState<string[]>([])
+  const [imageUploading, setImageUploading] = useState(false)
   const [saving, setSaving] = useState(false)
 
   function updateField(field: keyof ProductFormValues, value: string) {
@@ -182,6 +171,9 @@ export default function ProductForm({
   function getMissingFields(): string[] {
     return optionalFieldLabels
       .filter(({ key }) => {
+        if (key === 'image') {
+          return values.image.trim().length === 0
+        }
         const value = values[key].trim()
         return !enabledFields.has(key) || value.length === 0
       })
@@ -207,6 +199,11 @@ export default function ProductForm({
       stock: Number(values.stock),
       ...optionalTextInput,
     }
+    if (values.image.trim().length > 0) {
+      input.image = values.image.trim()
+    } else if (editing) {
+      input.image = null
+    }
     if (enabledFields.has('category') && values.category.length > 0) {
       const category = PRODUCT_CATEGORIES.find(
         (option) => option === values.category,
@@ -222,6 +219,10 @@ export default function ProductForm({
   }
 
   async function saveProduct() {
+    if (imageUploading) {
+      setRequestError('Wait for the photo upload to finish before saving.')
+      return
+    }
     setSaving(true)
     setRequestError(null)
     try {
@@ -238,6 +239,10 @@ export default function ProductForm({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (imageUploading) {
+      setRequestError('Wait for the photo upload to finish before saving.')
+      return
+    }
     const validationErrors = validate(values, enabledFields)
     setFieldErrors(validationErrors)
     setRequestError(null)
@@ -355,6 +360,17 @@ export default function ProductForm({
             </>
           )}
         </div>
+        <div className="space-y-2 sm:col-span-2">
+          <span className="text-sm font-medium text-[#94651f]">
+            Product photo
+          </span>
+          <ProductImagePicker
+            imageUrl={values.image || undefined}
+            onImageChange={(imageUrl) => updateField('image', imageUrl ?? '')}
+            onUploadingChange={setImageUploading}
+            disabled={saving}
+          />
+        </div>
         {optionalTextFields.map((field) => (
           <div key={field.key} className="space-y-2">
             <div className="flex items-center justify-between gap-3">
@@ -375,7 +391,6 @@ export default function ProductForm({
               <Input
                 id={`product-${field.key}`}
                 label={`${field.label} (optional)`}
-                type={field.key === 'image' ? 'url' : 'text'}
                 value={values[field.key]}
                 onChange={(event) => updateField(field.key, event.target.value)}
                 error={fieldErrors[field.key]}
@@ -404,7 +419,7 @@ export default function ProductForm({
             <Button
               type="button"
               onClick={() => void saveProduct()}
-              disabled={saving}
+              disabled={saving || imageUploading}
             >
               {saving ? 'Saving...' : 'Upload anyway'}
             </Button>
@@ -412,7 +427,7 @@ export default function ProductForm({
               type="button"
               variant="outline"
               onClick={() => setMissingFields([])}
-              disabled={saving}
+              disabled={saving || imageUploading}
             >
               Go back
             </Button>
@@ -420,8 +435,17 @@ export default function ProductForm({
         </div>
       )}
       <div className="flex flex-wrap gap-3">
-        <Button type="submit" disabled={saving || missingFields.length > 0}>
-          {saving ? 'Saving...' : editing ? 'Save changes' : 'Add saree'}
+        <Button
+          type="submit"
+          disabled={saving || imageUploading || missingFields.length > 0}
+        >
+          {saving
+            ? 'Saving...'
+            : imageUploading
+              ? 'Uploading photo...'
+              : editing
+                ? 'Save changes'
+                : 'Add saree'}
         </Button>
         {editing && onCancel && (
           <Button
