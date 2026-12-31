@@ -10,7 +10,8 @@ import { errorHandler } from './middleware/error.middleware.js'
 import databaseRoutes from './routes/database.routes.js'
 import productsRoutes from './routes/products.routes.js'
 
-const app = express()
+const app = express();
+app.set('trust proxy', 1);
 
 app.use(helmet())
 app.use(cors({ origin: env.clientUrl, credentials: true }))
