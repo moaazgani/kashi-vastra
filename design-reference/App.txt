@@ -1,0 +1,742 @@
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+
+type Page = "home" | "shop" | "product" | "cart" | "checkout" | "confirmation" | "profile" | "admin";
+
+type Product = {
+  id: number;
+  name: string;
+  price: number;
+  category: string;
+  color: string;
+  image: string;
+  badge?: string;
+};
+
+const products: Product[] = [
+  {
+    id: 1,
+    name: "Rani Katan Silk",
+    price: 18900,
+    category: "Katan Silk",
+    color: "Rani Pink",
+    image: "https://images.unsplash.com/photo-1716504627981-22728cb2d2e2?auto=format&fit=crop&w=900&q=85",
+    badge: "Bestseller",
+  },
+  {
+    id: 2,
+    name: "Gulnaar Meenakari",
+    price: 24500,
+    category: "Bridal",
+    color: "Sindoor Red",
+    image: "https://images.unsplash.com/photo-1619516388835-2b60acc4049e?auto=format&fit=crop&w=900&q=85",
+    badge: "Handwoven",
+  },
+  {
+    id: 3,
+    name: "Neelambari Georgette",
+    price: 12800,
+    category: "Georgette",
+    color: "Royal Blue",
+    image: "https://images.unsplash.com/photo-1693023656257-87c142566ad3?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 4,
+    name: "Champak Tissue Silk",
+    price: 16900,
+    category: "Tissue",
+    color: "Antique Gold",
+    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=85",
+    badge: "New",
+  },
+  {
+    id: 5,
+    name: "Kesariya Kora",
+    price: 14700,
+    category: "Kora Organza",
+    color: "Saffron",
+    image: "https://images.unsplash.com/photo-1614940685083-c5409b57da6e?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: 6,
+    name: "Noor Jangla Silk",
+    price: 21900,
+    category: "Katan Silk",
+    color: "Ivory",
+    image: "https://images.unsplash.com/photo-1727430228383-aa1fb59db8bf?auto=format&fit=crop&w=900&q=85",
+    badge: "Limited",
+  },
+];
+
+const categories = [
+  { name: "Katan Silk", image: products[0].image },
+  { name: "Georgette", image: products[2].image },
+  { name: "Tissue", image: products[3].image },
+  { name: "Kora Organza", image: products[4].image },
+  { name: "Bridal", image: products[1].image },
+];
+
+function Icon({ name, size = 20 }: { name: string; size?: number }) {
+  const paths: Record<string, ReactNode> = {
+    menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
+    search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
+    bag: <><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></>,
+    home: <><path d="m3 11 9-8 9 8" /><path d="M5 10v10h14V10M9 20v-6h6v6" /></>,
+    grid: <><rect x="4" y="4" width="6" height="6" /><rect x="14" y="4" width="6" height="6" /><rect x="4" y="14" width="6" height="6" /><rect x="14" y="14" width="6" height="6" /></>,
+    phone: <><path d="M6.6 3h3l1.5 5-2 1.5a16 16 0 0 0 5.4 5.4l1.5-2 5 1.5v3c0 2-1.6 3.6-3.6 3.5A17 17 0 0 1 3.1 6.6C3 4.6 4.6 3 6.6 3Z" /></>,
+    arrow: <><path d="M5 12h14M14 7l5 5-5 5" /></>,
+    back: <><path d="M19 12H5M10 7l-5 5 5 5" /></>,
+    plus: <><path d="M12 5v14M5 12h14" /></>,
+    minus: <><path d="M5 12h14" /></>,
+    close: <><path d="m6 6 12 12M18 6 6 18" /></>,
+    check: <><path d="m5 12 4 4L19 6" /></>,
+    heart: <><path d="M20.8 5.7a5.5 5.5 0 0 0-7.8 0L12 6.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z" /></>,
+    instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" /></>,
+    sparkle: <><path d="M12 2c.5 5.5 4.5 9.5 10 10-5.5.5-9.5 4.5-10 10-.5-5.5-4.5-9.5-10-10 5.5-.5 9.5-4.5 10-10Z" /></>,
+    truck: <><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z" /><circle cx="7" cy="18" r="2" /><circle cx="18" cy="18" r="2" /></>,
+    shield: <><path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></>,
+    user: <><circle cx="12" cy="8" r="4" /><path d="M4.5 21a7.5 7.5 0 0 1 15 0" /></>,
+    package: <><path d="m4 7 8-4 8 4v10l-8 4-8-4V7Z" /><path d="m4 7 8 4 8-4M12 11v10" /></>,
+    settings: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.8 1.8 0 0 0 .4 2l.1.1-2.8 2.8-.1-.1a1.8 1.8 0 0 0-2-.4 1.8 1.8 0 0 0-1.1 1.7V21h-4v-.1A1.8 1.8 0 0 0 8.8 19a1.8 1.8 0 0 0-2 .4l-.1.1-2.8-2.8.1-.1a1.8 1.8 0 0 0 .4-2A1.8 1.8 0 0 0 2.7 13H2V9h.7a1.8 1.8 0 0 0 1.7-1.1 1.8 1.8 0 0 0-.4-2l-.1-.1L6.7 3l.1.1a1.8 1.8 0 0 0 2 .4A1.8 1.8 0 0 0 9.9 2H14v.1a1.8 1.8 0 0 0 1.1 1.7 1.8 1.8 0 0 0 2-.4l.1-.1L20 6.1l-.1.1a1.8 1.8 0 0 0-.4 2A1.8 1.8 0 0 0 21.2 9h.8v4h-.7a1.8 1.8 0 0 0-1.9 2Z" /></>,
+    location: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+    dashboard: <><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></>,
+    tag: <><path d="M20 13 13 20 4 11V4h7l9 9Z" /><circle cx="8.5" cy="8.5" r="1.5" /></>,
+    users: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></>,
+    edit: <><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" /></>,
+    trash: <><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v6M14 11v6" /></>,
+    logout: <><path d="M10 17l5-5-5-5M15 12H3" /><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" /></>,
+    upload: <><path d="M12 16V4M7 9l5-5 5 5" /><path d="M5 20h14" /></>,
+  };
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[name]}
+    </svg>
+  );
+}
+
+function Button({
+  children,
+  onClick,
+  variant = "primary",
+  className = "",
+  type = "button",
+}: {
+  children: ReactNode;
+  onClick?: () => void;
+  variant?: "primary" | "outline" | "text";
+  className?: string;
+  type?: "button" | "submit";
+}) {
+  return <button type={type} className={`btn btn-${variant} ${className}`} onClick={onClick}>{children}</button>;
+}
+
+function SectionTitle({ eyebrow, title, copy }: { eyebrow?: string; title: string; copy?: string }) {
+  return (
+    <div className="mb-7 grid gap-3 border-t border-[var(--line)] pt-5 md:mb-10 md:grid-cols-[1fr_auto] md:items-end">
+      <div>
+        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+        <h2 className="mt-2 text-[clamp(2.25rem,5vw,4.5rem)] leading-none tracking-tight">{title}</h2>
+      </div>
+      {copy && <p className="max-w-[34ch] text-sm leading-relaxed text-[var(--muted)]">{copy}</p>}
+    </div>
+  );
+}
+
+function Header({ cartCount, navigate }: { cartCount: number; navigate: (page: Page) => void }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  return (
+    <>
+      <div className="announcement">Free shipping across India <span>◆</span> Prepaid orders only</div>
+      <header className="header">
+        <div className="header-inner">
+          <button className="icon-btn menu-btn" onClick={() => setMenuOpen(true)} aria-label="Open menu"><Icon name="menu" /></button>
+          <nav className="desktop-nav">
+            <button onClick={() => navigate("home")}>Home</button>
+            <button onClick={() => navigate("shop")}>Shop</button>
+            <button onClick={() => navigate("home")}>Our Story</button>
+          </nav>
+          <button className="brand" onClick={() => navigate("home")}>
+            <span className="brand-mark">◆</span>
+            <strong>KASHI VASTRA</strong>
+            <small>MADE IN INDIA</small>
+          </button>
+          <div className="header-actions">
+            <button className="icon-btn" aria-label="Search"><Icon name="search" /></button>
+            <button className="icon-btn" onClick={() => navigate("profile")} aria-label="Open profile"><Icon name="user" /></button>
+            <button className="icon-btn cart-btn" onClick={() => navigate("cart")} aria-label="Open cart">
+              <Icon name="bag" />
+              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+            </button>
+          </div>
+        </div>
+      </header>
+      <div className={`menu-overlay ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)} />
+      <aside className={`side-menu ${menuOpen ? "open" : ""}`}>
+        <div className="side-head">
+          <span className="eyebrow">Kashi Vastra</span>
+          <button className="icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="close" /></button>
+        </div>
+        <div className="side-links">
+          {["Home", "Shop Collection", "Our Story", "Craft of Banaras", "Contact Us"].map((item, index) => (
+            <button key={item} onClick={() => { navigate(index === 1 ? "shop" : "home"); setMenuOpen(false); }}>
+              <span>0{index + 1}</span>{item}<Icon name="arrow" size={18} />
+            </button>
+          ))}
+        </div>
+        <div className="side-note"><Icon name="phone" /><div><small>Need help choosing?</small><strong>WhatsApp our family</strong></div></div>
+      </aside>
+    </>
+  );
+}
+
+function BottomNav({ page, cartCount, navigate }: { page: Page; cartCount: number; navigate: (page: Page) => void }) {
+  return (
+    <nav className="bottom-nav">
+      <button className={page === "home" ? "active" : ""} onClick={() => navigate("home")}><Icon name="home" /><span>Home</span></button>
+      <button className={page === "shop" || page === "product" ? "active" : ""} onClick={() => navigate("shop")}><Icon name="grid" /><span>Shop</span></button>
+      <button className={page === "cart" ? "active" : ""} onClick={() => navigate("cart")}><span className="nav-icon"><Icon name="bag" />{cartCount > 0 && <b>{cartCount}</b>}</span><span>Cart</span></button>
+      <button className={page === "profile" ? "active" : ""} onClick={() => navigate("profile")}><Icon name="user" /><span>Profile</span></button>
+    </nav>
+  );
+}
+
+function ProductCard({ product, onOpen, onAdd }: { product: Product; onOpen: () => void; onAdd: () => void }) {
+  return (
+    <article className="product-card">
+      <button className="product-image" onClick={onOpen}>
+        <img src={product.image} alt={product.name} />
+        {product.badge && <span className="product-badge">{product.badge}</span>}
+        <span className="heart"><Icon name="heart" size={18} /></span>
+      </button>
+      <div className="product-info">
+        <span>{product.category}</span>
+        <button className="product-name" onClick={onOpen}>{product.name}</button>
+        <div className="product-bottom"><strong>₹{product.price.toLocaleString("en-IN")}</strong><button onClick={onAdd} aria-label={`Add ${product.name} to cart`}><Icon name="plus" size={17} /></button></div>
+      </div>
+    </article>
+  );
+}
+
+function TrustStrip() {
+  const items = [
+    ["sparkle", "Authentic handloom", "From Varanasi"],
+    ["heart", "Family-run", "For 42 years"],
+    ["truck", "Free shipping", "Across India"],
+    ["shield", "Secure payments", "Prepaid only"],
+  ];
+  return <section aria-label="Shopping benefits" className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-5 px-5 py-7 md:grid-cols-4 md:px-10 lg:px-16">{items.map(([icon, title, copy]) => <div className="flex items-start gap-2.5" key={title}><span className="shrink-0 text-[var(--warm)]"><Icon name={icon} /></span><span className="grid gap-0.5 text-sm"><strong>{title}</strong><small className="text-sm text-[var(--muted)]">{copy}</small></span></div>)}</section>;
+}
+
+function EditorialPhoto({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+  return <div className={`relative isolate overflow-clip bg-[var(--brown)] ${className}`}>
+    <span className="absolute inset-0 grid place-items-center px-3 text-center text-sm text-[var(--cream)]">Kashi Vastra</span>
+    <img className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]" src={src} alt={alt} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />
+  </div>;
+}
+
+function Home({ navigate, addToCart }: { navigate: (page: Page, product?: Product) => void; addToCart: (product: Product) => void }) {
+  return (
+    <main>
+      <section className="grid gap-6 pt-9 pb-6 md:min-h-[clamp(460px,43vw,720px)] md:grid-cols-2 md:gap-0 md:py-0">
+        <div className="min-w-0 px-5 md:self-center md:px-10 md:py-12 lg:pr-12 lg:pl-[max(4rem,calc((100vw-1312px)/2))]">
+          <div className="flex items-center gap-3 text-sm font-semibold tracking-wide text-[var(--warm)]"><span className="h-px w-7 bg-[var(--gold)]" aria-hidden="true" /> From our family in Varanasi</div>
+          <h1 className="my-4 text-[clamp(2.6rem,6.1vw,6rem)] leading-[1.03] tracking-[-0.045em]">Banarasi sarees,<br /><em className="text-[var(--warm)]">woven to keep.</em></h1>
+          <p className="mb-6 max-w-[38ch] text-base leading-relaxed text-[var(--muted)]">Heirloom weaves, handpicked with love and sent from the city where they were born.</p>
+          <Button onClick={() => navigate("shop")}>Shop collection <Icon name="arrow" /></Button>
+        </div>
+        <figure className="m-0 min-w-0 md:flex md:flex-col">
+          <div className="relative aspect-[5/4] overflow-hidden bg-[var(--brown)] md:aspect-auto md:flex-1">
+            <span className="absolute inset-0 grid place-items-center px-4 text-center text-sm text-[var(--cream)]">Kashi Vastra · Made in India</span>
+            <img className="absolute inset-0 h-full w-full object-cover object-[56%_center]" src="https://images.unsplash.com/photo-1765700326277-8c9d11233fd9?auto=format&fit=crop&w=1800&q=90" alt="Woman draped in a vibrant saree beside the Ganges in Varanasi" onError={event => { event.currentTarget.style.display = "none"; }} />
+          </div>
+          <figcaption className="flex flex-wrap items-center gap-x-2 gap-y-1 px-5 pt-3 pb-1 text-sm text-[var(--brown)] md:sr-only"><span className="text-[var(--warm)]" aria-hidden="true">◆</span> The Banaras collection <span className="ml-auto text-[var(--muted)]">Made in India</span></figcaption>
+        </figure>
+      </section>
+      <TrustStrip />
+
+      <section className="mx-auto max-w-[1440px] px-5 py-12 md:px-10 md:py-20 lg:px-16">
+        <SectionTitle eyebrow="The Banaras Edit" title="Shop by weave" copy="Every drape carries the touch of master artisans and a story centuries in the making." />
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 lg:items-end lg:gap-x-5">
+          {categories.map((category, index) => (
+            <button className={`group min-w-0 text-left ${index === 0 ? "col-span-2 sm:col-span-1 lg:col-span-2" : ""}`} key={category.name} onClick={() => navigate("shop")}>
+              <EditorialPhoto src={category.image} alt="" className={index === 0 ? "aspect-[5/3] sm:aspect-[4/5] lg:aspect-[5/4]" : "aspect-[4/5]"} />
+              <span className="flex min-h-11 items-center justify-between gap-2 border-b border-[var(--line)] py-2"><strong className="font-medium [font-family:'Playfair_Display',serif] text-lg">{category.name}</strong><Icon name="arrow" size={16} /></span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 md:px-10 md:pb-24 lg:px-16">
+        <SectionTitle eyebrow="Curated for you" title="Treasures from our looms" />
+        <div className="products-grid [&_.product-card]:overflow-visible [&_.product-card]:rounded-none [&_.product-card]:border-0 [&_.product-card]:bg-transparent [&_.product-image]:rounded-none [&_.product-image]:shadow-[0_5px_12px_#14233c20] [&_.product-image:hover]:shadow-[0_9px_18px_#14233c30] motion-safe:[&_.product-image]:transition-[translate,box-shadow] motion-safe:[&_.product-image:hover]:-translate-y-0.5 [&_.product-info]:px-0">
+          {products.slice(0, 4).map(product => <ProductCard key={product.id} product={product} onOpen={() => navigate("product", product)} onAdd={() => addToCart(product)} />)}
+        </div>
+        <Button variant="outline" className="mt-7" onClick={() => navigate("shop")}>View all sarees <Icon name="arrow" /></Button>
+      </section>
+
+      <section className="grid bg-[var(--brown)] text-[var(--ivory)] md:grid-cols-2">
+        <EditorialPhoto className="aspect-[5/4] md:aspect-auto md:min-h-[520px]" src="https://images.unsplash.com/photo-1560579392-7031c9c222f5?auto=format&fit=crop&w=1100&q=85" alt="Varanasi local standing on the historic ghats" />
+        <div className="story-copy self-center">
+          <span className="eyebrow">A letter from Banaras · Since 1982</span>
+          <h2>Not just sarees.<br />A family legacy.</h2>
+          <div className="motif left"><span>◆</span></div>
+          <p>Namaste. I’m Anant, the third generation of our family to work with Banaras’ finest karigars. My grandfather began with a single loom and one belief: an honest weave needs no embellishment beyond the hands that make it.</p>
+          <p>Today, every saree we send carries that same promise—authentic craft, fair value, and our family’s word.</p>
+          <strong className="signature">Anant & family</strong>
+          <Button variant="text">Read our story <Icon name="arrow" /></Button>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1440px] px-5 py-14 md:px-10 md:py-24 lg:px-16">
+        <SectionTitle eyebrow="From your wardrobes" title="Worn with love" copy="Real moments from the Kashi Vastra family." />
+        <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
+          <div className="grid grid-cols-2 gap-2 md:gap-3">
+            {products.slice(0, 4).map(product => <EditorialPhoto key={product.id} className="aspect-[5/4]" src={product.image} alt={product.name} />)}
+          </div>
+          <blockquote className="!m-0 !text-left md:border-l md:border-[var(--line)] md:pl-8">“The saree was even more beautiful in person. My mother could tell it was pure handloom the moment she touched it.”<footer>— PRIYA S., MUMBAI</footer></blockquote>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function Shop({ navigate, addToCart }: { navigate: (page: Page, product?: Product) => void; addToCart: (product: Product) => void }) {
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [category, setCategory] = useState("All");
+  const [priceBand, setPriceBand] = useState("all");
+  const isLuxuryPrice = (price: number) => price >= 22000;
+  const priceBands = [
+    { id: "all", label: "All prices", matches: (_price: number) => true },
+    { id: "under-10000", label: "Under ₹10,000", matches: (price: number) => price < 10000 },
+    { id: "under-13000", label: "Under ₹13,000", matches: (price: number) => price < 13000 },
+    { id: "under", label: "Under ₹15,000", matches: (price: number) => price < 15000 },
+    { id: "mid", label: "₹15,000–17,999", matches: (price: number) => price >= 15000 && price < 18000 },
+    { id: "premium", label: "₹18,000–21,999", matches: (price: number) => price >= 18000 && price < 22000 },
+    { id: "heirloom", label: "₹22,000+", matches: isLuxuryPrice },
+  ];
+  const visible = products.filter(product =>
+    (category === "All" || (category === "Luxury" ? isLuxuryPrice(product.price) : product.category === category)) &&
+    priceBands.some(band => band.id === priceBand && band.matches(product.price))
+  );
+  const filterChip = "min-h-11 rounded-full border border-[var(--line)] bg-[var(--ivory)] px-3 py-2 text-sm font-semibold text-[var(--brown)] hover:border-[var(--gold)] aria-pressed:border-[#94651f] aria-pressed:bg-[#f2e1ba] aria-pressed:ring-1 aria-pressed:ring-inset aria-pressed:ring-[#94651f]";
+  return (
+    <main className="shop-page page-pad !pt-4 md:!pt-5">
+      <section aria-labelledby="shop-categories" className="mb-2">
+        <h1 id="shop-categories" className="mb-4 text-3xl leading-tight md:text-4xl">Shop by category</h1>
+        <div role="group" aria-labelledby="shop-categories" className="flex flex-wrap gap-2">
+          {["All", ...categories.map(item => item.name), "Luxury"].map(item => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={category === item}
+              onClick={() => setCategory(item)}
+              className={filterChip}
+            >
+              {item === "All" ? "All sarees" : item}
+            </button>
+          ))}
+        </div>
+      </section>
+      <div role="group" aria-label="Filter by price" className="mb-4 flex flex-wrap gap-x-2">
+          {priceBands.map(band => (
+            <button key={band.id} type="button" aria-pressed={priceBand === band.id} onClick={() => setPriceBand(band.id)} className="group inline-flex min-h-11 items-center rounded-full">
+              <span className="inline-flex min-h-8 items-center rounded-full border border-[var(--line)] bg-[var(--ivory)] px-2.5 text-sm font-semibold whitespace-nowrap text-[var(--brown)] group-hover:border-[var(--gold)] group-aria-pressed:border-[#94651f] group-aria-pressed:bg-[#f2e1ba] group-aria-pressed:ring-1 group-aria-pressed:ring-inset group-aria-pressed:ring-[#94651f]">{band.label}</span>
+            </button>
+          ))}
+      </div>
+      <div className="shop-toolbar">
+        <button className="filter-trigger" onClick={() => setFilterOpen(!filterOpen)}>Filters <span>{filterOpen ? "−" : "+"}</span></button>
+        <span aria-live="polite">{visible.length} {visible.length === 1 ? "saree" : "sarees"}</span>
+        <select aria-label="Sort products"><option>Featured</option><option>Price: Low to high</option><option>Newest</option></select>
+      </div>
+      <div className={`filter-panel ${filterOpen ? "open" : ""}`}>
+        <div><strong>Colour</strong><div className="color-dots"><button className="pink" aria-label="Pink" /><button className="red" aria-label="Red" /><button className="blue" aria-label="Blue" /><button className="gold" aria-label="Gold" /></div></div>
+      </div>
+      {!visible.length && <div className="rounded-xl border border-[var(--line)] bg-[var(--ivory)] px-5 py-8 text-center">
+        <h2 className="mb-2 text-2xl">No sarees match these filters</h2>
+        <p className="mb-4 text-sm text-[var(--muted)]">Try another category or price range.</p>
+        <Button variant="outline" onClick={() => { setCategory("All"); setPriceBand("all"); }}>Clear filters</Button>
+      </div>}
+      <div className="products-grid shop-grid">
+        {visible.map(product => <ProductCard key={product.id} product={product} onOpen={() => navigate("product", product)} onAdd={() => addToCart(product)} />)}
+      </div>
+    </main>
+  );
+}
+
+function ProductDetail({ product, addToCart, navigate }: { product: Product; addToCart: (product: Product) => void; navigate: (page: Page) => void }) {
+  const [activeImage, setActiveImage] = useState(0);
+  const gallery = [product.image, products[(product.id + 1) % products.length].image, products[(product.id + 3) % products.length].image];
+  return (
+    <main className="product-page page-pad">
+      <button className="back-link" onClick={() => navigate("shop")}><Icon name="back" /> Back to collection</button>
+      <div className="product-detail">
+        <div className="gallery">
+          <div className="main-image"><img src={gallery[activeImage]} alt={product.name} /><span>Pinch to zoom</span></div>
+          <div className="thumbnails">{gallery.map((image, index) => <button className={activeImage === index ? "active" : ""} onClick={() => setActiveImage(index)} key={image}><img src={image} alt={`${product.name} detail ${index + 1}`} /></button>)}</div>
+        </div>
+        <div className="detail-copy">
+          <span className="eyebrow">{product.category} · Pure handloom</span>
+          <h1>{product.name}</h1>
+          <div className="rating"><span>★★★★★</span> 4.9 (28 reviews)</div>
+          <strong className="detail-price">₹{product.price.toLocaleString("en-IN")}</strong>
+          <small className="tax-note">Inclusive of all taxes · Free shipping</small>
+          <p>A luminous Banarasi weave, crafted by hand over 18 days. Delicate zari butis bloom across the body, finished with a traditional floral border.</p>
+          <div className="detail-tags"><span><Icon name="sparkle" /> Handwoven</span><span><Icon name="shield" /> Silk Mark assured</span></div>
+          <div className="detail-actions">
+            <Button onClick={() => addToCart(product)}>Add to cart <Icon name="bag" /></Button>
+            <Button variant="outline" onClick={() => { addToCart(product); navigate("cart"); }}>Buy now</Button>
+          </div>
+          <div className="accordions">
+            <details open><summary>Fabric & details <Icon name="plus" /></summary><dl><div><dt>Fabric</dt><dd>Pure Katan silk</dd></div><div><dt>Weave</dt><dd>Banarasi handloom</dd></div><div><dt>Length</dt><dd>5.5m + 0.8m blouse</dd></div></dl></details>
+            <details><summary>Care instructions <Icon name="plus" /></summary><p>Dry clean only. Store wrapped in muslin and air every few months.</p></details>
+            <details><summary>Shipping & returns <Icon name="plus" /></summary><p>Free insured shipping across India. Delivered in 5–8 working days.</p></details>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function CartPage({ cart, setQuantity, remove, navigate }: { cart: { product: Product; quantity: number }[]; setQuantity: (id: number, q: number) => void; remove: (id: number) => void; navigate: (page: Page) => void }) {
+  const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  if (!cart.length) return <main className="empty-state page-pad"><span className="empty-icon"><Icon name="bag" size={32} /></span><span className="eyebrow">Your bag is waiting</span><h1>Beautiful things belong here</h1><p>Explore our handpicked collection of authentic Banarasi weaves.</p><Button onClick={() => navigate("shop")}>Continue shopping</Button></main>;
+  return (
+    <main className="cart-page page-pad">
+      <div className="page-heading compact"><span className="eyebrow">Your selection</span><h1>Shopping bag</h1><p>{cart.length} heirloom {cart.length === 1 ? "piece" : "pieces"} chosen</p></div>
+      <div className="cart-layout">
+        <div className="cart-list">
+          {cart.map(({ product, quantity }) => (
+            <article className="cart-item" key={product.id}>
+              <img src={product.image} alt={product.name} />
+              <div className="cart-item-info"><span>{product.category}</span><h3>{product.name}</h3><small>{product.color} · Pure handloom</small><div className="quantity"><button onClick={() => setQuantity(product.id, quantity - 1)}><Icon name="minus" size={14} /></button><span>{quantity}</span><button onClick={() => setQuantity(product.id, quantity + 1)}><Icon name="plus" size={14} /></button></div></div>
+              <div className="cart-item-end"><button onClick={() => remove(product.id)} aria-label="Remove item"><Icon name="close" size={18} /></button><strong>₹{(product.price * quantity).toLocaleString("en-IN")}</strong></div>
+            </article>
+          ))}
+          <button className="continue-link" onClick={() => navigate("shop")}><Icon name="back" /> Continue shopping</button>
+        </div>
+        <OrderSummary subtotal={subtotal}><Button className="full-btn" onClick={() => navigate("checkout")}>Proceed to checkout <Icon name="arrow" /></Button></OrderSummary>
+      </div>
+    </main>
+  );
+}
+
+function OrderSummary({ subtotal, children }: { subtotal: number; children?: ReactNode }) {
+  return (
+    <aside className="order-summary">
+      <span className="eyebrow">Order summary</span>
+      <div><span>Subtotal</span><strong>₹{subtotal.toLocaleString("en-IN")}</strong></div>
+      <div><span>Shipping</span><strong className="free">Complimentary</strong></div>
+      <div className="total"><span>Total</span><strong>₹{subtotal.toLocaleString("en-IN")}</strong></div>
+      <p><Icon name="truck" /> Delivered by trusted courier partners in 5–8 working days.</p>
+      {children}
+      <small><Icon name="shield" /> Secure, encrypted checkout</small>
+    </aside>
+  );
+}
+
+function Checkout({ cart, confirm, navigate }: { cart: { product: Product; quantity: number }[]; confirm: () => void; navigate: (page: Page) => void }) {
+  const [step, setStep] = useState(1);
+  const [payment, setPayment] = useState("UPI");
+  const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const submit = (event: FormEvent) => { event.preventDefault(); if (step < 3) setStep(step + 1); else confirm(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  return (
+    <main className="checkout-page page-pad">
+      <button className="back-link" onClick={() => navigate("cart")}><Icon name="back" /> Back to bag</button>
+      <div className="checkout-title"><span className="eyebrow">Secure checkout</span><h1>Complete your order</h1></div>
+      <div className="steps">{["Address", "Payment", "Confirm"].map((label, index) => <div className={step >= index + 1 ? "active" : ""} key={label}><span>{step > index + 1 ? <Icon name="check" size={14} /> : index + 1}</span><strong>{label}</strong></div>)}</div>
+      <div className="checkout-layout">
+        <form onSubmit={submit} className="checkout-form">
+          {step === 1 && <div className="form-section"><div className="form-head"><span>01</span><div><h2>Delivery address</h2><p>Where should we send your saree?</p></div></div><div className="field-grid">
+            <label className="wide"><span>Full name</span><input required placeholder="Your full name" /></label>
+            <label><span>Phone number</span><input required type="tel" placeholder="+91 98765 43210" /></label>
+            <label><span>Pincode</span><input required inputMode="numeric" placeholder="221001" /></label>
+            <label className="wide"><span>Address</span><input required placeholder="House number, street, locality" /></label>
+            <label><span>City</span><input required placeholder="City" /></label>
+            <label><span>State</span><select required defaultValue=""><option value="" disabled>Select state</option><option>Uttar Pradesh</option><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option></select></label>
+          </div><Button type="submit" className="form-submit">Continue to payment <Icon name="arrow" /></Button></div>}
+          {step === 2 && <div className="form-section"><div className="form-head"><span>02</span><div><h2>Choose payment</h2><p>All transactions are secure and encrypted.</p></div></div>
+            <div className="cod-note"><Icon name="shield" /><div><strong>Prepaid orders only</strong><span>Cash on Delivery is not available.</span></div></div>
+            <div className="payment-options">{["UPI", "Credit / Debit Card", "Net Banking"].map(option => <button type="button" className={payment === option ? "active" : ""} onClick={() => setPayment(option)} key={option}><span className="radio" />{option}<small>{option === "UPI" ? "GPay · PhonePe · Paytm" : option === "Credit / Debit Card" ? "Visa · Mastercard · RuPay" : "All major banks"}</small></button>)}</div>
+            {payment === "UPI" && <label className="single-field"><span>UPI ID</span><input required placeholder="yourname@upi" /></label>}
+            {payment === "Credit / Debit Card" && <div className="field-grid"><label className="wide"><span>Card number</span><input required placeholder="1234 5678 9012 3456" /></label><label><span>Expiry</span><input required placeholder="MM / YY" /></label><label><span>CVV</span><input required placeholder="•••" /></label></div>}
+            <Button type="submit" className="form-submit">Review order <Icon name="arrow" /></Button></div>}
+          {step === 3 && <div className="form-section"><div className="form-head"><span>03</span><div><h2>Review & confirm</h2><p>One last look before your heirloom begins its journey.</p></div></div>
+            <div className="review-order">{cart.map(item => <div key={item.product.id}><img src={item.product.image} alt="" /><span><strong>{item.product.name}</strong><small>Qty {item.quantity} · {item.product.color}</small></span><b>₹{(item.product.price * item.quantity).toLocaleString("en-IN")}</b></div>)}</div>
+            <div className="delivery-card"><Icon name="truck" /><span><strong>Delivery in 5–8 working days</strong><small>Free insured shipping via trusted courier partners</small></span></div>
+            <Button type="submit" className="form-submit">Pay ₹{subtotal.toLocaleString("en-IN")} securely <Icon name="arrow" /></Button></div>}
+        </form>
+        <OrderSummary subtotal={subtotal} />
+      </div>
+    </main>
+  );
+}
+
+function Confirmation({ navigate }: { navigate: (page: Page) => void }) {
+  return (
+    <main className="confirmation page-pad">
+      <div className="confirm-mark"><Icon name="check" size={32} /></div>
+      <span className="eyebrow">Order confirmed</span>
+      <h1>Shukriya. Your Banarasi<br />heirloom is on its way.</h1>
+      <p>We’ve received your order and our family will personally prepare it for its journey to you.</p>
+      <div className="order-id"><span>ORDER ID</span><strong>KV-240618-1082</strong><small>A confirmation has been sent to your phone.</small></div>
+      <div className="journey"><div className="done"><span><Icon name="check" size={12} /></span><strong>Confirmed</strong></div><i /><div><span>2</span><strong>Hand-packed</strong></div><i /><div><span>3</span><strong>Shipped</strong></div></div>
+      <Button onClick={() => navigate("shop")}>Continue exploring</Button>
+      <button className="whatsapp-link"><Icon name="phone" /> Questions? WhatsApp our family</button>
+    </main>
+  );
+}
+
+type ProfileTab = "orders" | "wishlist" | "settings";
+
+function Profile({ navigate, addToCart }: { navigate: (page: Page, product?: Product) => void; addToCart: (product: Product) => void }) {
+  const [tab, setTab] = useState<ProfileTab>("orders");
+  const [showOrder, setShowOrder] = useState(true);
+  const [wishlist, setWishlist] = useState([products[1], products[4]]);
+  const [notifications, setNotifications] = useState(true);
+
+  return (
+    <main className="profile-page page-pad">
+      <section className="profile-hero">
+        <div className="profile-avatar">AS</div>
+        <div>
+          <span className="eyebrow">Your Kashi Vastra account</span>
+          <h1>Namaste, Ananya</h1>
+          <p>Manage your heirlooms, saved weaves, and account preferences.</p>
+        </div>
+      </section>
+
+      <div className="profile-layout">
+        <nav className="profile-tabs" aria-label="Profile sections">
+          <button className={tab === "orders" ? "active" : ""} onClick={() => setTab("orders")}><Icon name="package" /><span><strong>My orders</strong><small>Track your purchases</small></span><Icon name="arrow" size={16} /></button>
+          <button className={tab === "wishlist" ? "active" : ""} onClick={() => setTab("wishlist")}><Icon name="heart" /><span><strong>Wishlist</strong><small>{wishlist.length} saved sarees</small></span><Icon name="arrow" size={16} /></button>
+          <button className={tab === "settings" ? "active" : ""} onClick={() => setTab("settings")}><Icon name="settings" /><span><strong>Settings</strong><small>Profile and preferences</small></span><Icon name="arrow" size={16} /></button>
+        </nav>
+
+        <section className="profile-panel">
+          {tab === "orders" && (
+            <>
+              <div className="panel-heading"><div><span className="eyebrow">Your collection</span><h2>My orders</h2></div><span className="count-pill">1 order</span></div>
+              <article className="order-card">
+                <div className="order-card-head"><div><small>ORDER ID</small><strong>KV-240618-1082</strong></div><span className="status-pill">In transit</span></div>
+                <div className="order-product"><img src={products[0].image} alt={products[0].name} /><div><span>{products[0].category}</span><h3>{products[0].name}</h3><small>Rani Pink · Qty 1</small></div><strong>₹{products[0].price.toLocaleString("en-IN")}</strong></div>
+                <div className="order-card-foot"><span>Placed on 18 June 2025</span><button onClick={() => setShowOrder(!showOrder)}>{showOrder ? "Hide details" : "View order details"} <Icon name="arrow" size={15} /></button></div>
+              </article>
+
+              {showOrder && (
+                <div className="order-detail-section">
+                  <div className="order-detail-title"><span className="eyebrow">Order details</span><h2>Your heirloom’s journey</h2><p>Estimated delivery: 24 June 2025</p></div>
+                  <div className="order-timeline">
+                    <div className="complete"><span><Icon name="check" size={13} /></span><div><strong>Order confirmed</strong><small>18 June · 10:42 AM</small></div></div>
+                    <div className="complete"><span><Icon name="check" size={13} /></span><div><strong>Hand-packed in Varanasi</strong><small>19 June · 4:15 PM</small></div></div>
+                    <div className="current"><span><Icon name="truck" size={14} /></span><div><strong>In transit</strong><small>Departed Varanasi hub</small></div></div>
+                    <div><span>4</span><div><strong>Delivered</strong><small>Expected by 24 June</small></div></div>
+                  </div>
+                  <div className="order-meta-grid">
+                    <div><Icon name="location" /><span><small>DELIVERY ADDRESS</small><strong>Ananya Sharma</strong><p>24, Gulmohar Lane, Indiranagar<br />Bengaluru, Karnataka 560038</p></span></div>
+                    <div><Icon name="shield" /><span><small>PAYMENT</small><strong>Paid via UPI</strong><p>₹18,900 · Payment successful</p></span></div>
+                  </div>
+                  <div className="order-total-row"><span>Total paid</span><strong>₹18,900</strong></div>
+                  <button className="help-link"><Icon name="phone" /> Need help with this order? WhatsApp our family</button>
+                </div>
+              )}
+            </>
+          )}
+
+          {tab === "wishlist" && (
+            <>
+              <div className="panel-heading"><div><span className="eyebrow">Saved with love</span><h2>Your wishlist</h2></div><span className="count-pill">{wishlist.length} pieces</span></div>
+              <div className="wishlist-grid">
+                {wishlist.map(product => <article className="wishlist-card" key={product.id}><button className="wishlist-image" onClick={() => navigate("product", product)}><img src={product.image} alt={product.name} /></button><div><span>{product.category}</span><h3>{product.name}</h3><strong>₹{product.price.toLocaleString("en-IN")}</strong><div><Button onClick={() => addToCart(product)}>Add to bag</Button><button className="remove-wish" onClick={() => setWishlist(items => items.filter(item => item.id !== product.id))} aria-label={`Remove ${product.name} from wishlist`}><Icon name="close" /></button></div></div></article>)}
+              </div>
+              {!wishlist.length && <div className="profile-empty"><Icon name="heart" size={30} /><h3>Your wishlist is empty</h3><p>Save the weaves you love and return to them anytime.</p><Button onClick={() => navigate("shop")}>Explore sarees</Button></div>}
+            </>
+          )}
+
+          {tab === "settings" && (
+            <>
+              <div className="panel-heading"><div><span className="eyebrow">Your preferences</span><h2>Settings</h2></div></div>
+              <form className="settings-form" onSubmit={event => event.preventDefault()}>
+                <div className="settings-section"><h3>Personal details</h3><div className="field-grid"><label className="wide"><span>Full name</span><input defaultValue="Ananya Sharma" /></label><label><span>Phone number</span><input defaultValue="+91 98765 43210" /></label><label><span>Email address</span><input type="email" defaultValue="ananya@example.com" /></label></div></div>
+                <div className="settings-section"><h3>Change delivery address</h3><div className="field-grid"><label className="wide"><span>Address</span><input defaultValue="24, Gulmohar Lane, Indiranagar" /></label><label><span>City</span><input defaultValue="Bengaluru" /></label><label><span>Pincode</span><input inputMode="numeric" defaultValue="560038" /></label><label className="wide"><span>State</span><select defaultValue="Karnataka"><option>Uttar Pradesh</option><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option></select></label></div></div>
+                <div className="settings-section"><h3>Communication</h3><label className="toggle-row"><span><strong>Order updates on WhatsApp</strong><small>Receive shipping and delivery notifications.</small></span><input type="checkbox" checked={notifications} onChange={() => setNotifications(!notifications)} /><i /></label></div>
+                <div className="settings-actions"><Button type="submit">Save changes</Button><button type="button">Sign out</button></div>
+              </form>
+            </>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}
+
+type AdminView = "dashboard" | "products" | "categories" | "orders" | "customers";
+type OrderStatus = "Pending" | "Shipped" | "Delivered" | "Cancelled";
+
+function AdminPanel({ exit }: { exit: () => void }) {
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [view, setView] = useState<AdminView>("dashboard");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [productEditor, setProductEditor] = useState<(Product & { stock: number; status: string }) | null | undefined>(undefined);
+  const [adminProducts, setAdminProducts] = useState(products.map((product, index) => ({ ...product, stock: [8, 3, 14, 6, 0, 2][index], status: index === 4 ? "Draft" : "Active" })));
+  const [adminCategories, setAdminCategories] = useState(["Katan Silk", "Georgette", "Tissue", "Kora Organza", "Bridal"]);
+  const [categoryName, setCategoryName] = useState("");
+  const [selectedOrder, setSelectedOrder] = useState(0);
+  const [orders, setOrders] = useState([
+    { id: "KV-240618-1082", customer: "Ananya Sharma", date: "18 Jun 2025", total: 18900, status: "Shipped" as OrderStatus, product: products[0] },
+    { id: "KV-240617-1078", customer: "Meera Iyer", date: "17 Jun 2025", total: 24500, status: "Pending" as OrderStatus, product: products[1] },
+    { id: "KV-240615-1064", customer: "Ritika Jain", date: "15 Jun 2025", total: 12800, status: "Delivered" as OrderStatus, product: products[2] },
+    { id: "KV-240612-1049", customer: "Sana Khan", date: "12 Jun 2025", total: 16900, status: "Cancelled" as OrderStatus, product: products[3] },
+  ]);
+  const customers = [
+    { name: "Ananya Sharma", email: "ananya@example.com", phone: "+91 98765 43210", orders: 3, spent: 52600 },
+    { name: "Meera Iyer", email: "meera@example.com", phone: "+91 98210 51882", orders: 2, spent: 39200 },
+    { name: "Ritika Jain", email: "ritika@example.com", phone: "+91 99108 45126", orders: 1, spent: 12800 },
+    { name: "Sana Khan", email: "sana@example.com", phone: "+91 98920 67214", orders: 4, spent: 74300 },
+  ];
+
+  if (!loggedIn) {
+    return (
+      <main className="admin-login">
+        <button className="admin-back" onClick={exit}><Icon name="back" /> Back to store</button>
+        <div className="admin-login-card">
+          <div className="admin-login-brand"><span>◆</span><strong>KASHI VASTRA</strong><small>ADMINISTRATION</small></div>
+          <div className="admin-login-copy"><span className="eyebrow">Private access</span><h1>Welcome back</h1><p>Sign in to manage your Kashi Vastra store.</p></div>
+          <form onSubmit={event => { event.preventDefault(); setLoggedIn(true); }}>
+            <label className="single-field"><span>Email address</span><input type="email" required defaultValue="admin@kashivastra.in" /></label>
+            <label className="single-field"><span>Password</span><input type="password" required defaultValue="admin123" /></label>
+            <div className="admin-login-row"><label><input type="checkbox" defaultChecked /> Remember me</label><button type="button">Forgot password?</button></div>
+            <Button type="submit" className="full-btn">Sign in to dashboard <Icon name="arrow" /></Button>
+          </form>
+          <small className="admin-demo-note"><Icon name="shield" size={14} /> Admin access only · Design preview</small>
+        </div>
+      </main>
+    );
+  }
+
+  const navItems: { id: AdminView; label: string; icon: string }[] = [
+    { id: "dashboard", label: "Dashboard", icon: "dashboard" },
+    { id: "products", label: "Products", icon: "package" },
+    { id: "categories", label: "Categories", icon: "tag" },
+    { id: "orders", label: "Orders", icon: "bag" },
+    { id: "customers", label: "Customers", icon: "users" },
+  ];
+  const changeView = (next: AdminView) => { setView(next); setMenuOpen(false); };
+  const visibleProducts = adminProducts.filter(product => product.name.toLowerCase().includes(search.toLowerCase()));
+  const saveProduct = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (productEditor) {
+      setAdminProducts(items => items.map(item => item.id === productEditor.id ? { ...item, name: `${item.name}` } : item));
+    } else {
+      setAdminProducts(items => [...items, { ...products[0], id: Date.now(), name: "New Banarasi Saree", stock: 5, status: "Draft" }]);
+    }
+    setProductEditor(undefined);
+  };
+
+  return (
+    <div className="admin-shell">
+      <aside className={`admin-sidebar ${menuOpen ? "open" : ""}`}>
+        <div className="admin-brand"><span>◆</span><div><strong>KASHI VASTRA</strong><small>STORE ADMIN</small></div></div>
+        <nav>{navItems.map(item => <button className={view === item.id ? "active" : ""} onClick={() => changeView(item.id)} key={item.id}><Icon name={item.icon} /><span>{item.label}</span></button>)}</nav>
+        <div className="admin-user"><span>AS</span><div><strong>Anant Sharma</strong><small>Administrator</small></div></div>
+        <button className="admin-logout" onClick={() => setLoggedIn(false)}><Icon name="logout" /> Sign out</button>
+      </aside>
+      {menuOpen && <button className="admin-overlay" onClick={() => setMenuOpen(false)} aria-label="Close navigation" />}
+
+      <main className="admin-main">
+        <header className="admin-topbar">
+          <button className="admin-menu" onClick={() => setMenuOpen(true)}><Icon name="menu" /></button>
+          <div><span className="eyebrow">Kashi Vastra</span><h1>{navItems.find(item => item.id === view)?.label}</h1></div>
+          <div className="admin-top-actions"><button aria-label="Search"><Icon name="search" /></button><button className="admin-profile">AS</button></div>
+        </header>
+
+        {view === "dashboard" && <section className="admin-content">
+          <div className="admin-welcome"><div><span className="eyebrow">Tuesday, 24 June</span><h2>Namaste, Anant.</h2><p>Here’s what’s happening with your store today.</p></div><Button onClick={() => { setView("products"); setProductEditor(null); }}><Icon name="plus" /> Add product</Button></div>
+          <div className="stat-grid">
+            <article><span><Icon name="sparkle" /></span><small>TOTAL SALES</small><strong>₹4,82,600</strong><p><b>+12.5%</b> from last month</p></article>
+            <article><span><Icon name="bag" /></span><small>TOTAL ORDERS</small><strong>128</strong><p><b>+8</b> this week</p></article>
+            <article><span><Icon name="package" /></span><small>PRODUCTS</small><strong>{adminProducts.length}</strong><p><em>1 low in stock</em></p></article>
+            <article><span><Icon name="users" /></span><small>CUSTOMERS</small><strong>94</strong><p><b>+6</b> this month</p></article>
+          </div>
+          <div className="admin-dashboard-grid">
+            <section className="admin-card recent-orders"><div className="admin-card-head"><div><span className="eyebrow">Latest activity</span><h3>Recent orders</h3></div><button onClick={() => setView("orders")}>View all <Icon name="arrow" /></button></div>{orders.slice(0, 3).map(order => <div className="mini-order" key={order.id}><img src={order.product.image} alt="" /><span><strong>{order.customer}</strong><small>{order.id} · {order.date}</small></span><b>₹{order.total.toLocaleString("en-IN")}</b><i className={`admin-status ${order.status.toLowerCase()}`}>{order.status}</i></div>)}</section>
+            <section className="admin-card stock-card"><div className="admin-card-head"><div><span className="eyebrow">Inventory</span><h3>Stock watch</h3></div></div>{adminProducts.filter(product => product.stock <= 3).map(product => <div key={product.id}><img src={product.image} alt="" /><span><strong>{product.name}</strong><small>{product.stock === 0 ? "Out of stock" : `Only ${product.stock} left`}</small></span><button onClick={() => { setView("products"); setProductEditor(product); }}>Update</button></div>)}</section>
+          </div>
+        </section>}
+
+        {view === "products" && <section className="admin-content">
+          <div className="admin-section-head"><div><h2>Product catalogue</h2><p>Add and manage sarees in your storefront.</p></div><Button onClick={() => setProductEditor(null)}><Icon name="plus" /> Add product</Button></div>
+          <div className="admin-toolbar"><label><Icon name="search" /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search products..." /></label><span>{visibleProducts.length} products</span></div>
+          <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody>{visibleProducts.map(product => <tr key={product.id}><td><div className="table-product"><img src={product.image} alt="" /><span><strong>{product.name}</strong><small>KV-SR-{String(product.id).padStart(3, "0")}</small></span></div></td><td>{product.category}</td><td>₹{product.price.toLocaleString("en-IN")}</td><td><span className={product.stock === 0 ? "stock-out" : product.stock <= 3 ? "stock-low" : ""}>{product.stock}</span></td><td><i className={`admin-status ${product.status.toLowerCase()}`}>{product.status}</i></td><td><div className="table-actions"><button onClick={() => setProductEditor(product)} aria-label="Edit product"><Icon name="edit" size={16} /></button><button onClick={() => setAdminProducts(items => items.filter(item => item.id !== product.id))} aria-label="Delete product"><Icon name="trash" size={16} /></button></div></td></tr>)}</tbody></table></div>
+        </section>}
+
+        {view === "categories" && <section className="admin-content">
+          <div className="admin-section-head"><div><h2>Categories</h2><p>Keep your collection organised by weave.</p></div></div>
+          <div className="category-admin-grid"><form className="admin-card category-form" onSubmit={event => { event.preventDefault(); if (categoryName.trim()) { setAdminCategories(items => [...items, categoryName.trim()]); setCategoryName(""); } }}><span className="eyebrow">New category</span><h3>Add a category</h3><label className="single-field"><span>Category name</span><input value={categoryName} onChange={event => setCategoryName(event.target.value)} placeholder="e.g. Mashru Silk" /></label><Button type="submit" className="full-btn">Add category</Button></form>
+          <div className="admin-card category-list"><div className="admin-card-head"><div><span className="eyebrow">Collection</span><h3>All categories</h3></div><span>{adminCategories.length} total</span></div>{adminCategories.map((category, index) => <div key={category}><span className="category-number">0{index + 1}</span><strong>{category}</strong><small>{adminProducts.filter(product => product.category === category).length} products</small><button aria-label="Edit category"><Icon name="edit" size={16} /></button><button onClick={() => setAdminCategories(items => items.filter(item => item !== category))} aria-label="Delete category"><Icon name="trash" size={16} /></button></div>)}</div></div>
+        </section>}
+
+        {view === "orders" && <section className="admin-content">
+          <div className="admin-section-head"><div><h2>Orders</h2><p>Review orders and update their delivery status.</p></div></div>
+          <div className="orders-admin-layout"><div className="admin-table-wrap"><table className="admin-table orders-table"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>{orders.map((order, index) => <tr className={selectedOrder === index ? "selected" : ""} onClick={() => setSelectedOrder(index)} key={order.id}><td><strong>{order.id}</strong></td><td>{order.customer}</td><td>{order.date}</td><td>₹{order.total.toLocaleString("en-IN")}</td><td><i className={`admin-status ${order.status.toLowerCase()}`}>{order.status}</i></td></tr>)}</tbody></table></div>
+          <aside className="admin-card order-admin-detail"><div className="admin-card-head"><div><span className="eyebrow">Order details</span><h3>{orders[selectedOrder].id}</h3></div></div><div className="order-customer"><span>{orders[selectedOrder].customer.split(" ").map(word => word[0]).join("")}</span><div><strong>{orders[selectedOrder].customer}</strong><small>ananya@example.com · +91 98765 43210</small></div></div><div className="admin-order-product"><img src={orders[selectedOrder].product.image} alt="" /><span><strong>{orders[selectedOrder].product.name}</strong><small>Qty 1 · {orders[selectedOrder].product.color}</small></span><b>₹{orders[selectedOrder].total.toLocaleString("en-IN")}</b></div><label className="single-field"><span>Order status</span><select value={orders[selectedOrder].status} onChange={event => setOrders(items => items.map((order, index) => index === selectedOrder ? { ...order, status: event.target.value as OrderStatus } : order))}>{["Pending", "Shipped", "Delivered", "Cancelled"].map(status => <option key={status}>{status}</option>)}</select></label><div className="admin-order-total"><span>Total</span><strong>₹{orders[selectedOrder].total.toLocaleString("en-IN")}</strong></div></aside></div>
+        </section>}
+
+        {view === "customers" && <section className="admin-content">
+          <div className="admin-section-head"><div><h2>Customers</h2><p>View everyone who has ordered from Kashi Vastra.</p></div></div>
+          <div className="admin-toolbar"><label><Icon name="search" /><input placeholder="Search customers..." /></label><span>{customers.length} customers</span></div>
+          <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Customer</th><th>Contact</th><th>Orders</th><th>Total spent</th><th>Joined</th></tr></thead><tbody>{customers.map((customer, index) => <tr key={customer.email}><td><div className="table-customer"><span>{customer.name.split(" ").map(word => word[0]).join("")}</span><strong>{customer.name}</strong></div></td><td><div className="contact-cell"><strong>{customer.email}</strong><small>{customer.phone}</small></div></td><td>{customer.orders}</td><td>₹{customer.spent.toLocaleString("en-IN")}</td><td>{12 + index} Jun 2025</td></tr>)}</tbody></table></div>
+        </section>}
+      </main>
+
+      {productEditor !== undefined && <div className="admin-modal-backdrop"><form className="admin-modal" onSubmit={saveProduct}><div className="admin-modal-head"><div><span className="eyebrow">{productEditor ? "Update catalogue" : "New catalogue item"}</span><h2>{productEditor ? "Edit product" : "Add product"}</h2></div><button type="button" onClick={() => setProductEditor(undefined)}><Icon name="close" /></button></div><label className="image-upload"><input type="file" accept="image/*" /><Icon name="upload" /><strong>Upload product image</strong><small>PNG or JPG, up to 5MB</small></label><div className="field-grid"><label className="wide"><span>Product name</span><input defaultValue={productEditor?.name || ""} placeholder="Banarasi saree name" /></label><label><span>Category</span><select defaultValue={productEditor?.category || adminCategories[0]}>{adminCategories.map(category => <option key={category}>{category}</option>)}</select></label><label><span>Price</span><input type="number" defaultValue={productEditor?.price || ""} placeholder="₹ 0" /></label><label><span>Stock</span><input type="number" defaultValue={productEditor?.stock ?? ""} placeholder="0" /></label><label><span>Status</span><select defaultValue={productEditor?.status || "Draft"}><option>Active</option><option>Draft</option></select></label></div><div className="admin-modal-actions"><button type="button" onClick={() => setProductEditor(undefined)}>Cancel</button><Button type="submit">{productEditor ? "Save changes" : "Add product"}</Button></div></form></div>}
+    </div>
+  );
+}
+
+function Footer({ navigate }: { navigate: (page: Page) => void }) {
+  return (
+    <footer className="site-footer">
+      <div className="footer-brand"><span className="brand-mark">◆</span><h2>KASHI VASTRA</h2><p>Authentic Banarasi sarees, handpicked by our family and sent from the heart of Varanasi.</p><div><button aria-label="Instagram"><Icon name="instagram" /></button><button aria-label="WhatsApp"><Icon name="phone" /></button></div></div>
+      <div className="footer-links"><div><strong>EXPLORE</strong><button onClick={() => navigate("shop")}>Shop all</button><button>Our story</button><button>Craft journal</button></div><div><strong>HELP</strong><button>Shipping & returns</button><button>Care guide</button><button>Contact us</button><button onClick={() => navigate("admin")}>Admin</button></div></div>
+      <div className="footer-contact"><strong>VISIT US</strong><p>Chowk, Varanasi<br />Uttar Pradesh 221001</p><span>Mon–Sat, 10am–7pm</span></div>
+      <div className="footer-bottom"><span>© 2025 Kashi Vastra</span><span>Privacy · Terms</span><span>Made with love in Banaras</span></div>
+    </footer>
+  );
+}
+
+export default function App() {
+  const [page, setPage] = useState<Page>("home");
+  const [selected, setSelected] = useState(products[0]);
+  const [cart, setCart] = useState<{ product: Product; quantity: number }[]>([]);
+  const [toast, setToast] = useState("");
+
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [page]);
+  const navigate = (nextPage: Page, product?: Product) => { if (product) setSelected(product); setPage(nextPage); };
+  const addToCart = (product: Product) => {
+    setCart(items => items.some(item => item.product.id === product.id) ? items.map(item => item.product.id === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...items, { product, quantity: 1 }]);
+    setToast(`${product.name} added to your bag`);
+    window.setTimeout(() => setToast(""), 2600);
+  };
+  const setQuantity = (id: number, quantity: number) => quantity < 1 ? setCart(items => items.filter(item => item.product.id !== id)) : setCart(items => items.map(item => item.product.id === id ? { ...item, quantity } : item));
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const confirm = () => { setPage("confirmation"); setCart([]); };
+
+  if (page === "admin") return <AdminPanel exit={() => setPage("home")} />;
+
+  return (
+    <div className="app">
+      <Header cartCount={cartCount} navigate={navigate} />
+      {page === "home" && <Home navigate={navigate} addToCart={addToCart} />}
+      {page === "shop" && <Shop navigate={navigate} addToCart={addToCart} />}
+      {page === "product" && <ProductDetail product={selected} addToCart={addToCart} navigate={navigate} />}
+      {page === "cart" && <CartPage cart={cart} setQuantity={setQuantity} remove={id => setCart(items => items.filter(item => item.product.id !== id))} navigate={navigate} />}
+      {page === "checkout" && <Checkout cart={cart} confirm={confirm} navigate={navigate} />}
+      {page === "confirmation" && <Confirmation navigate={navigate} />}
+      {page === "profile" && <Profile navigate={navigate} addToCart={addToCart} />}
+      <Footer navigate={navigate} />
+      <BottomNav page={page} cartCount={cartCount} navigate={navigate} />
+      <div className={`toast ${toast ? "show" : ""}`}><span><Icon name="check" size={15} /></span>{toast}<button onClick={() => navigate("cart")}>View bag</button></div>
+    </div>
+  );
+}
