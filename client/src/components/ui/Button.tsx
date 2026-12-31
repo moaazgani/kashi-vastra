@@ -8,10 +8,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#94651f] text-white hover:bg-[#795218] focus-visible:ring-[#f2e1ba]',
+    'border-[var(--brown)] bg-[var(--brown)] text-[var(--ivory)] hover:border-[var(--warm)] hover:bg-[var(--warm)]',
   outline:
-    'border border-[#94651f] bg-[#fffaf0] text-[#94651f] hover:bg-[#f2e1ba] focus-visible:ring-[#f2e1ba]',
-  text: 'bg-transparent text-[#94651f] hover:bg-[#f2e1ba] focus-visible:ring-[#f2e1ba]',
+    'bg-transparent text-[var(--brown)] hover:bg-[var(--brown)] hover:text-[var(--ivory)]',
+  text:
+    'min-h-9 rounded-none border-0 border-b border-[var(--gold)] bg-transparent px-0 py-0 text-[var(--brown)]',
 }
 
 export default function Button({
@@ -21,7 +22,7 @@ export default function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`inline-flex items-center justify-center rounded-md px-4 py-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-60 ${variantClasses[variant]} ${className}`}
+      className={`inline-flex min-h-[49px] items-center justify-center gap-3 rounded-[2px] border border-[var(--brown)] px-[22px] py-0 text-sm font-semibold normal-case tracking-[0.025em] transition-[transform,background,color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[var(--warm)] focus-visible:outline-offset-[3px] disabled:cursor-not-allowed disabled:opacity-60 ${variantClasses[variant]} ${className}`}
       {...props}
     />
   )

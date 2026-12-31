@@ -30,6 +30,8 @@ function isProduct(value: unknown): value is Product {
     typeof value.stock === 'number' &&
     Number.isSafeInteger(value.stock) &&
     value.stock >= 0 &&
+    typeof value.createdAt === 'string' &&
+    !Number.isNaN(Date.parse(value.createdAt)) &&
     (value.category === undefined ||
       value.category === null ||
       isProductCategory(value.category)) &&

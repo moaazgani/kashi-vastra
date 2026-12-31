@@ -53,7 +53,7 @@ export default function ProductList({
 
   if (loading) {
     return (
-      <p className="py-8 text-center text-[#94651f]" role="status">
+      <p className="py-8 text-center text-[var(--gold)]" role="status">
         Loading sarees...
       </p>
     )
@@ -74,14 +74,14 @@ export default function ProductList({
 
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-semibold text-[#94651f]">Sarees</h2>
+      <h2 className="text-xl font-semibold text-[var(--gold)]">Sarees</h2>
       {deleteError && (
         <p className="text-sm text-red-700" role="alert">
           {deleteError}
         </p>
       )}
       {products.length === 0 ? (
-        <p className="py-8 text-center text-[#94651f]" role="status">
+        <p className="py-8 text-center text-[var(--gold)]" role="status">
           No sarees have been added yet.
         </p>
       ) : (
@@ -89,7 +89,7 @@ export default function ProductList({
           {products.map((product) => (
             <li
               key={product.id}
-              className="flex flex-col gap-4 rounded-lg border border-[#f2e1ba] bg-white p-4 sm:flex-row sm:items-center"
+              className="flex flex-col gap-4 rounded-lg border border-[var(--line)] bg-[var(--ivory)] p-4 sm:flex-row sm:items-center"
             >
               <ProductImage
                 src={product.image}
@@ -98,18 +98,18 @@ export default function ProductList({
               />
               <div className="min-w-0 flex-1 space-y-1">
                 {product.category && (
-                  <p className="text-sm font-medium text-[#94651f]">
+                  <p className="text-sm font-medium text-[var(--gold)]">
                     {product.category}
                   </p>
                 )}
-                <h3 className="break-words font-semibold text-[#4b3718]">
+                <h3 className="break-words font-semibold text-[var(--brown)]">
                   {product.name}
                 </h3>
-                <p className="text-sm text-[#4b3718]">
+                <p className="text-sm text-[var(--brown)]">
                   {priceFormatter.format(product.price)}
                 </p>
-                <p className="text-sm text-[#4b3718]">Stock: {product.stock}</p>
-                <p className="break-all text-xs text-[#94651f]">
+                <p className="text-sm text-[var(--brown)]">Stock: {product.stock}</p>
+                <p className="break-all text-xs text-[var(--gold)]">
                   ID: {product.id}
                 </p>
               </div>

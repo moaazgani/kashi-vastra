@@ -34,10 +34,10 @@ export default function Admin() {
   return (
     <section className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold text-[#94651f]">
+        <h1 className="text-2xl font-semibold text-[var(--gold)]">
           Product management
         </h1>
-        <p className="mt-1 text-[#4b3718]">
+        <p className="mt-1 text-[var(--brown)]">
           Add, update, and remove sarees from the collection.
         </p>
       </div>

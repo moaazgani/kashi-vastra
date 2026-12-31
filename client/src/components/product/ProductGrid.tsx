@@ -20,7 +20,7 @@ export default function ProductGrid({
 }: ProductGridProps) {
   if (loading) {
     return (
-      <p className="py-12 text-center text-[#94651f]" role="status">
+      <p className="py-12 text-center text-[var(--gold)]" role="status">
         Loading sarees...
       </p>
     )
@@ -28,7 +28,7 @@ export default function ProductGrid({
 
   if (error !== null) {
     return (
-      <p className="py-12 text-center text-[#94651f]" role="alert">
+      <p className="py-12 text-center text-[var(--gold)]" role="alert">
         Unable to load sarees: {error}
       </p>
     )
@@ -36,7 +36,7 @@ export default function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <p className="py-12 text-center text-[#94651f]" role="status">
+      <p className="py-12 text-center text-[var(--gold)]" role="status">
         No products are available right now.
       </p>
     )

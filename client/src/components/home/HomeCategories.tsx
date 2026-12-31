@@ -37,18 +37,18 @@ export default function HomeCategories({ products }: HomeCategoriesProps) {
   return (
     <section
       id="home-categories"
-      className="scroll-mt-24 space-y-6 border-t border-[#e9dfcf] pt-4"
+      className="scroll-mt-24 space-y-6 border-t border-[var(--line)] pt-4"
     >
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#244da6] sm:text-xs">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--warm)] sm:text-xs">
             The Banaras edit
           </p>
-          <h2 className="mt-1 font-serif text-4xl leading-tight tracking-[-0.03em] text-[#17243c] sm:text-5xl">
+          <h2 className="mt-1 font-serif text-4xl leading-tight tracking-[-0.03em] text-[var(--brown)] sm:text-5xl">
             Shop by category
           </h2>
         </div>
-        <p className="max-w-xs text-xs leading-5 text-[#526078] sm:mb-1">
+        <p className="max-w-xs text-xs leading-5 text-[var(--muted)] sm:mb-1">
           Explore the available categories to find sarees in the collection.
         </p>
       </div>
@@ -62,7 +62,7 @@ export default function HomeCategories({ products }: HomeCategoriesProps) {
           >
             <Link
               to={`/shop?category=${encodeURIComponent(category)}`}
-              className="group block border-b border-[#e9dfcf] pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d55ae]"
+              className="group block border-b border-[var(--line)] pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)]"
             >
               <ProductImage
                 src={image}
@@ -72,11 +72,11 @@ export default function HomeCategories({ products }: HomeCategoriesProps) {
                 }`}
               />
               <span className="mt-2 flex items-center justify-between gap-2">
-                <span className="font-serif text-sm text-[#17243c] sm:text-base">
+                <span className="font-serif text-sm text-[var(--brown)] sm:text-base">
                   {category}
                 </span>
                 <span
-                  className="text-xs text-[#526078] transition-colors group-hover:text-[#244da6]"
+                  className="text-xs text-[var(--muted)] transition-colors group-hover:text-[var(--warm)]"
                   aria-hidden="true"
                 >
                   →

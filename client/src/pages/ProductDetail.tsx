@@ -20,17 +20,17 @@ export default function ProductDetail() {
       <section className="space-y-6">
         <Link
           to="/shop"
-          className="inline-flex text-sm font-medium text-[#94651f] underline underline-offset-4"
+          className="inline-flex text-sm font-medium text-[var(--gold)] underline underline-offset-4"
         >
           Back to shop
         </Link>
         {loading ? (
-          <p className="text-[#4b3718]" role="status">
+          <p className="text-[var(--brown)]" role="status">
             Loading saree...
           </p>
         ) : (
           <div className="space-y-3">
-            <p className="text-[#4b3718]" role="alert">
+            <p className="text-[var(--brown)]" role="alert">
               Unable to load saree: {error}
             </p>
             <Button type="button" variant="outline" onClick={retry}>
@@ -47,11 +47,11 @@ export default function ProductDetail() {
       <section className="space-y-6">
         <Link
           to="/shop"
-          className="inline-flex text-sm font-medium text-[#94651f] underline underline-offset-4"
+          className="inline-flex text-sm font-medium text-[var(--gold)] underline underline-offset-4"
         >
           Back to shop
         </Link>
-        <p className="text-[#4b3718]" role="status">
+        <p className="text-[var(--brown)]" role="status">
           Product not found
         </p>
       </section>
@@ -62,71 +62,71 @@ export default function ProductDetail() {
     <section className="space-y-6">
       <Link
         to="/shop"
-        className="inline-flex text-sm font-medium text-[#94651f] underline underline-offset-4"
+        className="inline-flex text-sm font-medium text-[var(--gold)] underline underline-offset-4"
       >
         Back to shop
       </Link>
       <div className="grid gap-8 md:grid-cols-2 md:items-start">
-        <div className="relative overflow-hidden rounded-lg bg-[#f2e1ba]">
+        <div className="relative overflow-hidden rounded-lg bg-[var(--cream)]">
           <ProductImage
             src={product.image}
             alt={product.name}
             className="aspect-[3/4] w-full object-cover"
           />
           {product.badge && (
-            <span className="absolute left-4 top-4 rounded bg-[#94651f] px-3 py-1.5 text-sm font-medium text-white">
+            <span className="absolute left-4 top-4 rounded bg-[var(--gold)] px-3 py-1.5 text-sm font-medium text-[var(--ivory)]">
               {product.badge}
             </span>
           )}
         </div>
         <div className="space-y-4 pb-20 md:pb-0">
           {product.category && (
-            <p className="text-sm font-medium text-[#94651f]">
+            <p className="text-sm font-medium text-[var(--gold)]">
               {product.category}
             </p>
           )}
-          <h1 className="text-2xl font-semibold text-[#4b3718] sm:text-3xl">
+          <h1 className="text-2xl font-semibold text-[var(--brown)] sm:text-3xl">
             {product.name}
           </h1>
           {product.color && (
-            <p className="text-[#4b3718]">Color: {product.color}</p>
+            <p className="text-[var(--brown)]">Color: {product.color}</p>
           )}
-          <p className="text-xl font-semibold text-[#94651f]">
+          <p className="text-xl font-semibold text-[var(--gold)]">
             {priceFormatter.format(product.price)}
           </p>
           {product.description && (
-            <p className="leading-relaxed text-[#4b3718]">
+            <p className="leading-relaxed text-[var(--brown)]">
               {product.description}
             </p>
           )}
           {(product.fabric || product.weave || product.length || product.care) && (
-            <section className="space-y-3 border-t border-[#f2e1ba] pt-4">
-              <h2 className="text-lg font-semibold text-[#94651f]">
+            <section className="space-y-3 border-t border-[var(--line)] pt-4">
+              <h2 className="text-lg font-semibold text-[var(--gold)]">
                 Product details
               </h2>
               <dl className="space-y-3 text-sm">
                 {product.fabric && (
                   <div>
-                    <dt className="font-medium text-[#94651f]">Fabric</dt>
-                    <dd className="text-[#4b3718]">{product.fabric}</dd>
+                    <dt className="font-medium text-[var(--gold)]">Fabric</dt>
+                    <dd className="text-[var(--brown)]">{product.fabric}</dd>
                   </div>
                 )}
                 {product.weave && (
                   <div>
-                    <dt className="font-medium text-[#94651f]">Weave</dt>
-                    <dd className="text-[#4b3718]">{product.weave}</dd>
+                    <dt className="font-medium text-[var(--gold)]">Weave</dt>
+                    <dd className="text-[var(--brown)]">{product.weave}</dd>
                   </div>
                 )}
                 {product.length && (
                   <div>
-                    <dt className="font-medium text-[#94651f]">Length</dt>
-                    <dd className="text-[#4b3718]">{product.length}</dd>
+                    <dt className="font-medium text-[var(--gold)]">Length</dt>
+                    <dd className="text-[var(--brown)]">{product.length}</dd>
                   </div>
                 )}
                 {product.care && (
                   <div>
-                    <dt className="font-medium text-[#94651f]">Care</dt>
-                    <dd className="text-[#4b3718]">{product.care}</dd>
+                    <dt className="font-medium text-[var(--gold)]">Care</dt>
+                    <dd className="text-[var(--brown)]">{product.care}</dd>
                   </div>
                 )}
               </dl>

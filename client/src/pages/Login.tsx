@@ -14,7 +14,7 @@ export default function Login() {
 
   if (sessionLoading) {
     return (
-      <p className="py-12 text-center text-[#94651f]" role="status">
+      <p className="py-12 text-center text-[var(--gold)]" role="status">
         Checking your session...
       </p>
     )
@@ -50,8 +50,8 @@ export default function Login() {
   return (
     <section className="mx-auto max-w-md space-y-6">
       <div className="space-y-2">
-        <h1 className="text-2xl font-semibold text-[#94651f]">Log in</h1>
-        <p className="text-sm text-[#4b3718]">
+        <h1 className="text-2xl font-semibold text-[var(--gold)]">Log in</h1>
+        <p className="text-sm text-[var(--brown)]">
           Sign in to your Kashi Vastra account.
         </p>
       </div>
@@ -87,11 +87,11 @@ export default function Login() {
           {submitting ? 'Logging in...' : 'Log in'}
         </Button>
       </form>
-      <p className="text-sm text-[#4b3718]">
+      <p className="text-sm text-[var(--brown)]">
         New to Kashi Vastra?{' '}
         <Link
           to="/register"
-          className="font-medium text-[#94651f] underline underline-offset-4"
+          className="font-medium text-[var(--gold)] underline underline-offset-4"
         >
           Create an account
         </Link>

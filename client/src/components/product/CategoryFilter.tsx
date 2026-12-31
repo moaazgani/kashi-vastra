@@ -28,10 +28,10 @@ export default function CategoryFilter({
             type="button"
             aria-pressed={isSelected}
             onClick={() => onCategoryChange(category)}
-            className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94651f] ${
+            className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] ${
               isSelected
-                ? 'border-[#94651f] bg-[#94651f] text-white'
-                : 'border-[#f2e1ba] bg-[#fffaf0] text-[#94651f] hover:bg-[#f2e1ba]'
+                ? 'border-[var(--gold)] bg-[var(--gold)] text-[var(--ivory)]'
+                : 'border-[var(--line)] bg-[var(--ivory)] text-[var(--gold)] hover:bg-[var(--cream)]'
             }`}
           >
             {category}

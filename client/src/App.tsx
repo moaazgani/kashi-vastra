@@ -13,7 +13,7 @@ import Shop from './pages/Shop'
 
 export default function App() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#fffaf0] text-[#4b3718]">
+    <div className="flex min-h-screen flex-col bg-[var(--cream)] text-[var(--brown)]">
       <Header />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-20 pt-8 sm:px-6 md:pb-8">
         <Routes>

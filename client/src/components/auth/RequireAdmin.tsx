@@ -11,7 +11,7 @@ export default function RequireAdmin({ children }: RequireAdminProps) {
 
   if (loading) {
     return (
-      <p className="py-12 text-center text-[#94651f]" role="status">
+      <p className="py-12 text-center text-[var(--warm)]" role="status">
         Checking admin access...
       </p>
     )

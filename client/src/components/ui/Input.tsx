@@ -23,13 +23,13 @@ export default function Input({
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={inputId} className="block text-sm font-medium text-[#94651f]">
+      <label htmlFor={inputId} className="block text-sm font-medium text-[var(--gold)]">
         {label}
       </label>
       <input
         id={inputId}
-        className={`block w-full rounded-md border bg-[#fffaf0] px-3 py-2 text-[#4b3718] placeholder:text-[#94651f]/60 focus-visible:border-[#94651f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2e1ba] disabled:cursor-not-allowed disabled:opacity-60 ${
-          error ? 'border-red-700' : 'border-[#94651f]'
+        className={`block w-full rounded-md border bg-[var(--ivory)] px-3 py-2 text-[var(--brown)] placeholder:text-[var(--gold)]/60 focus-visible:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--line)] disabled:cursor-not-allowed disabled:opacity-60 ${
+          error ? 'border-red-700' : 'border-[var(--gold)]'
         } ${className}`}
         aria-invalid={error ? true : ariaInvalid}
         aria-describedby={describedBy}

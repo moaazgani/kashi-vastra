@@ -9,6 +9,7 @@ export function toProductResponse(product: {
   name: string
   price: number
   stock: number
+  createdAt: Date
   category: string | null
   color: string | null
   image: string | null
@@ -28,6 +29,7 @@ export function toProductResponse(product: {
     name: product.name,
     price: product.price,
     stock: product.stock,
+    createdAt: product.createdAt.toISOString(),
     ...(product.category === null ? {} : { category: product.category }),
     ...(product.color === null ? {} : { color: product.color }),
     ...(product.image === null ? {} : { image: product.image }),
@@ -47,6 +49,7 @@ const productSelection = {
   name: true,
   price: true,
   stock: true,
+  createdAt: true,
   category: true,
   color: true,
   image: true,

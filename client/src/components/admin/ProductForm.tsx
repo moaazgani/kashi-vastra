@@ -261,15 +261,15 @@ export default function ProductForm({
 
   return (
     <form
-      className="space-y-5 rounded-lg border border-[#f2e1ba] bg-white p-4 sm:p-6"
+      className="space-y-5 rounded-lg border border-[var(--line)] bg-[var(--ivory)] p-4 sm:p-6"
       onSubmit={handleSubmit}
       noValidate
     >
       <div>
-        <h2 className="text-xl font-semibold text-[#94651f]">
+        <h2 className="text-xl font-semibold text-[var(--gold)]">
           {editing ? 'Edit saree' : 'Add saree'}
         </h2>
-        <p className="mt-1 text-sm text-[#4b3718]">
+        <p className="mt-1 text-sm text-[var(--brown)]">
           Prices are whole-number amounts in INR.
         </p>
       </div>
@@ -314,7 +314,7 @@ export default function ProductForm({
           <div className="flex items-center justify-between gap-3">
             <label
               htmlFor="product-category"
-              className="text-sm font-medium text-[#94651f]"
+              className="text-sm font-medium text-[var(--gold)]"
             >
               Category
             </label>
@@ -335,7 +335,7 @@ export default function ProductForm({
                 value={values.category}
                 onChange={(event) => updateField('category', event.target.value)}
                 disabled={saving}
-                className="block w-full rounded-md border border-[#94651f] bg-[#fffaf0] px-3 py-2 text-[#4b3718] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2e1ba] disabled:cursor-not-allowed disabled:opacity-60"
+                className="block w-full rounded-md border border-[var(--gold)] bg-[var(--ivory)] px-3 py-2 text-[var(--brown)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--line)] disabled:cursor-not-allowed disabled:opacity-60"
                 aria-invalid={fieldErrors.category ? true : undefined}
                 aria-describedby={
                   fieldErrors.category ? 'product-category-error' : undefined
@@ -361,7 +361,7 @@ export default function ProductForm({
           )}
         </div>
         <div className="space-y-2 sm:col-span-2">
-          <span className="text-sm font-medium text-[#94651f]">
+          <span className="text-sm font-medium text-[var(--gold)]">
             Product photo
           </span>
           <ProductImagePicker
@@ -374,7 +374,7 @@ export default function ProductForm({
         {optionalTextFields.map((field) => (
           <div key={field.key} className="space-y-2">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-sm font-medium text-[#94651f]">
+              <span className="text-sm font-medium text-[var(--gold)]">
                 {field.label}
               </span>
               <Button
@@ -404,13 +404,13 @@ export default function ProductForm({
       </div>
       {missingFields.length > 0 && (
         <div
-          className="space-y-3 rounded-md border border-[#f2e1ba] bg-[#fffaf0] p-4"
+          className="space-y-3 rounded-md border border-[var(--line)] bg-[var(--ivory)] p-4"
           role="alert"
         >
-          <p className="font-medium text-[#4b3718]">
+          <p className="font-medium text-[var(--brown)]">
             These optional fields are missing:
           </p>
-          <ul className="list-inside list-disc text-sm text-[#4b3718]">
+          <ul className="list-inside list-disc text-sm text-[var(--brown)]">
             {missingFields.map((field) => (
               <li key={field}>{field}</li>
             ))}

@@ -13,6 +13,7 @@ export interface Product {
   name: string
   price: number
   stock: number
+  createdAt: string
   category?: Category
   color?: string
   image?: string

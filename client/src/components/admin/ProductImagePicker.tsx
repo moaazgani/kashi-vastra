@@ -105,7 +105,7 @@ export default function ProductImagePicker({
           className="aspect-square w-full rounded-lg object-cover"
         />
       ) : (
-        <div className="flex aspect-square w-full items-center justify-center rounded-lg border-2 border-dashed border-[#d8bd8c] bg-[#fffaf0] p-6 text-center text-sm text-[#94651f]">
+        <div className="flex aspect-square w-full items-center justify-center rounded-lg border-2 border-dashed border-[var(--line)] bg-[var(--ivory)] p-6 text-center text-sm text-[var(--gold)]">
           Select a photo to preview it here.
         </div>
       )}
@@ -142,7 +142,7 @@ export default function ProductImagePicker({
       />
 
       {uploading && (
-        <p className="text-sm text-[#94651f]" role="status">
+        <p className="text-sm text-[var(--gold)]" role="status">
           Uploading photo...
         </p>
       )}
@@ -151,7 +151,7 @@ export default function ProductImagePicker({
           {error}
         </p>
       )}
-      <p className="text-xs text-[#94651f]">
+      <p className="text-xs text-[var(--gold)]">
         JPEG, PNG, or WebP. Maximum size: 8 MB.
       </p>
     </div>

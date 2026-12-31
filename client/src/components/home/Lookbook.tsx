@@ -27,7 +27,7 @@ export default function Lookbook() {
     >
       <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
         {lookbookImages.map(([path, image]) => (
-          <li key={path} className="overflow-hidden bg-[#faf5eb]">
+          <li key={path} className="overflow-hidden bg-[var(--cream)]">
             <img
               src={image}
               alt={getAltText(path)}

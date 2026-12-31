@@ -15,7 +15,7 @@ export default function Register() {
 
   if (sessionLoading) {
     return (
-      <p className="py-12 text-center text-[#94651f]" role="status">
+      <p className="py-12 text-center text-[var(--gold)]" role="status">
         Checking your session...
       </p>
     )
@@ -49,10 +49,10 @@ export default function Register() {
   return (
     <section className="mx-auto max-w-md space-y-6">
       <div className="space-y-2">
-        <h1 className="text-2xl font-semibold text-[#94651f]">
+        <h1 className="text-2xl font-semibold text-[var(--gold)]">
           Create your account
         </h1>
-        <p className="text-sm text-[#4b3718]">
+        <p className="text-sm text-[var(--brown)]">
           Join Kashi Vastra to keep your account details together.
         </p>
       </div>
@@ -99,11 +99,11 @@ export default function Register() {
           {submitting ? 'Creating account...' : 'Create account'}
         </Button>
       </form>
-      <p className="text-sm text-[#4b3718]">
+      <p className="text-sm text-[var(--brown)]">
         Already have an account?{' '}
         <Link
           to="/login"
-          className="font-medium text-[#94651f] underline underline-offset-4"
+          className="font-medium text-[var(--gold)] underline underline-offset-4"
         >
           Log in
         </Link>

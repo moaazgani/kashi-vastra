@@ -17,7 +17,7 @@ export default function ProductImage({
   if (!src || failed) {
     return (
       <div
-        className={`${className} flex items-center justify-center bg-[#f2e1ba] px-3 text-center text-sm text-[#94651f]`}
+        className={`${className} flex items-center justify-center bg-[var(--cream)] px-3 text-center text-sm text-[var(--warm)]`}
         role="img"
         aria-label={`${alt}: photo unavailable`}
       >
