@@ -9,7 +9,7 @@ import type {
 } from '../types/auth.js'
 
 export const AUTH_COOKIE_NAME = 'kashi_vastra_auth'
-export const AUTH_TOKEN_TTL_SECONDS = 15 * 60
+export const AUTH_TOKEN_TTL_SECONDS = 7 * 24 * 60 * 60
 
 const passwordCost = 12
 const jwtSecret = new TextEncoder().encode(env.jwtSecret)
@@ -121,14 +121,18 @@ export async function createAdminUser(
   }
 }
 
-export async function createAuthToken(userId: string): Promise<string> {
+export async function createAuthToken(
+  userId: string,
+): Promise<{ token: string; expiresAt: number }> {
   const expiresAt = Math.floor(Date.now() / 1000) + AUTH_TOKEN_TTL_SECONDS
-  return new SignJWT({})
+  const token = await new SignJWT({})
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(userId)
     .setIssuedAt()
     .setExpirationTime(expiresAt)
     .sign(jwtSecret)
+
+  return { token, expiresAt }
 }
 
 export async function getAuthenticatedUser(

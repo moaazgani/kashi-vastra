@@ -3,7 +3,6 @@ import type { Request, Response } from 'express'
 import { env } from '../config/env.js'
 import {
   AUTH_COOKIE_NAME,
-  AUTH_TOKEN_TTL_SECONDS,
   authenticateCustomer,
   createAuthToken,
   registerCustomer,
@@ -15,13 +14,17 @@ import {
 
 type AuthRequest = Request<ParamsDictionary, unknown, unknown>
 
-function setAuthCookie(response: Response, token: string): void {
+function setAuthCookie(
+  response: Response,
+  token: string,
+  expiresAt: number,
+): void {
   response.cookie(AUTH_COOKIE_NAME, token, {
     httpOnly: true,
     secure: env.isProduction,
     sameSite: 'lax',
     path: '/',
-    maxAge: AUTH_TOKEN_TTL_SECONDS * 1000,
+    expires: new Date(expiresAt * 1000),
   })
 }
 
@@ -50,8 +53,8 @@ export async function register(
     return
   }
 
-  const token = await createAuthToken(user.id)
-  setAuthCookie(response, token)
+  const authToken = await createAuthToken(user.id)
+  setAuthCookie(response, authToken.token, authToken.expiresAt)
   response.status(201).json({ user })
 }
 
@@ -74,8 +77,8 @@ export async function login(
     return
   }
 
-  const token = await createAuthToken(user.id)
-  setAuthCookie(response, token)
+  const authToken = await createAuthToken(user.id)
+  setAuthCookie(response, authToken.token, authToken.expiresAt)
   response.status(200).json({ user })
 }
 
