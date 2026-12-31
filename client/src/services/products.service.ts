@@ -3,6 +3,7 @@ import {
   type Category,
   type Product,
 } from '../types/product'
+import { getApiUrl } from './api'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -36,15 +37,6 @@ function isProduct(value: unknown): value is Product {
     typeof value.care === 'string' &&
     (value.badge === undefined || typeof value.badge === 'string')
   )
-}
-
-function getApiUrl(path: string): URL {
-  const baseUrl = import.meta.env.VITE_API_URL
-  if (!baseUrl) {
-    throw new Error('VITE_API_URL is not configured.')
-  }
-
-  return new URL(path, baseUrl)
 }
 
 async function getResponseData(response: Response): Promise<unknown> {

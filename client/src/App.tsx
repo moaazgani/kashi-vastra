@@ -1,10 +1,14 @@
 import { Route, Routes } from 'react-router-dom'
+import RequireAdmin from './components/auth/RequireAdmin'
 import BottomNav from './components/layout/BottomNav'
 import Footer from './components/layout/Footer'
 import Header from './components/layout/Header'
+import Admin from './pages/Admin'
 import Cart from './pages/Cart'
 import Home from './pages/Home'
+import Login from './pages/Login'
 import ProductDetail from './pages/ProductDetail'
+import Register from './pages/Register'
 import Shop from './pages/Shop'
 
 export default function App() {
@@ -17,6 +21,16 @@ export default function App() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/admin"
+            element={
+              <RequireAdmin>
+                <Admin />
+              </RequireAdmin>
+            }
+          />
         </Routes>
       </main>
       <Footer />
