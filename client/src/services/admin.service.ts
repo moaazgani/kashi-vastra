@@ -1,5 +1,6 @@
 import { getApiUrl } from './api'
 import type { ProductInput, ProductUpdateInput } from '../types/product'
+import { isRecord } from './response'
 
 function getErrorMessage(response: Response, body: string): string {
   try {
@@ -27,10 +28,6 @@ async function ensureSuccess(response: Response): Promise<void> {
 
   const body = await response.text()
   throw new Error(getErrorMessage(response, body))
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 export async function createProduct(product: ProductInput): Promise<void> {

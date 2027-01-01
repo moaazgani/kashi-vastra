@@ -8,7 +8,6 @@
     "build": "tsc -p tsconfig.json",
     "create-admin": "tsx scripts/create-admin.ts",
     "migrate:categories": "tsx prisma/migrate-categories.ts",
-    "seed": "tsx prisma/seed.ts",
     "start": "node dist/index.js"
   },
   "keywords": [],

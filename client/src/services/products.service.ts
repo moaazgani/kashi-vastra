@@ -4,10 +4,7 @@ import {
   type Product,
 } from '../types/product'
 import { getApiUrl } from './api'
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
+import { isRecord } from './response'
 
 function isUnknownArray(value: unknown): value is unknown[] {
   return Array.isArray(value)

@@ -5,10 +5,7 @@ import type {
   RegisterCredentials,
   UserRole,
 } from '../types/auth'
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
+import { isRecord } from './response'
 
 function isUserRole(value: unknown): value is UserRole {
   return value === 'CUSTOMER' || value === 'ADMIN'

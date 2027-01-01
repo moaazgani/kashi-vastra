@@ -2,11 +2,7 @@ import { Link } from 'react-router-dom'
 import heroImage from '../../accets/hero.jpg'
 import ProductImage from '../product/ProductImage'
 
-interface HomeHeroProps {
-  image?: string
-}
-
-export default function HomeHero(_props: HomeHeroProps) {
+export default function HomeHero() {
   return (
     <section className="mx-auto grid w-full max-w-[1440px] grid-cols-1 overflow-visible border-y border-[var(--line)] bg-[var(--cream)] lg:h-[560px] lg:grid-cols-2 lg:overflow-hidden">
       <div className="flex flex-col items-center justify-center px-5 py-8 text-center sm:px-10 lg:items-start lg:px-12 lg:py-8 lg:text-left">
