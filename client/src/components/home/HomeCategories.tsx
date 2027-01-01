@@ -57,7 +57,8 @@ export default function HomeCategories({ products }: HomeCategoriesProps) {
           </h2>
         </div>
         <p className="max-w-xs text-xs leading-5 text-[var(--muted)] sm:mb-1">
-          Explore the available categories to find sarees in the collection.
+          Every drape carries the touch of master artisans and a story centuries
+          in the making.
         </p>
       </div>
       <ul className="grid grid-cols-2 items-start gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-6 md:items-end md:gap-x-4">

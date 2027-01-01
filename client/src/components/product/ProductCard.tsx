@@ -55,10 +55,10 @@ export default function ProductCard({
   )
 
   const productDetails = (
-    <div className={featured ? 'px-[2px] pt-[11px]' : 'space-y-1 px-2 pt-2 sm:px-3'}>
+    <div className={featured ? 'space-y-1 px-4 pt-3' : 'space-y-1 px-2 pt-2 sm:px-3'}>
       {product.category && (
         <p className={featured
-          ? 'text-[8px] font-medium uppercase tracking-[0.13em] text-[var(--warm)]'
+          ? 'text-[10px] font-medium uppercase tracking-[0.13em] text-[var(--warm)] sm:text-xs'
           : 'text-[9px] font-medium uppercase tracking-wide text-[var(--warm)] sm:text-[10px]'
         }>
           {product.category}
@@ -86,7 +86,7 @@ export default function ProductCard({
   if (quickAdd) {
     return (
       <article className={featured
-        ? 'group min-w-0 overflow-visible rounded-none border-0 bg-transparent'
+        ? 'group min-w-0 overflow-hidden rounded-t-[28px] rounded-b-none border border-[var(--line)] bg-[var(--ivory)]'
         : 'group overflow-hidden rounded-t-lg border border-[var(--line)] bg-[var(--ivory)]'
       }>
         <Link
@@ -96,40 +96,46 @@ export default function ProductCard({
           {image}
           {productDetails}
         </Link>
-        <div className={featured
-          ? 'space-y-2 px-0'
-          : 'space-y-2 px-2 pb-2 pt-2 sm:px-3 sm:pb-2.5'
-        }>
-          {price}
-          <div className="grid grid-cols-2 gap-1.5">
+        {featured ? (
+          <div className="flex items-center justify-between gap-2 px-4 pb-4 pt-2">
+            {price}
             <button
               type="button"
-              className={featured
-                ? 'min-h-8 whitespace-nowrap rounded-full border border-[var(--line)] px-1 text-[7px] font-medium uppercase tracking-wide text-[var(--brown)] transition-colors hover:border-[var(--warm)] hover:text-[var(--warm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)] disabled:cursor-not-allowed disabled:opacity-50 sm:text-[8px]'
-                : 'min-h-8 whitespace-nowrap rounded border border-[var(--line)] px-1 text-[9px] font-medium text-[var(--brown)] transition-colors hover:border-[var(--warm)] hover:text-[var(--warm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)] disabled:cursor-not-allowed disabled:opacity-50 sm:text-[10px]'
-              }
+              className="grid h-[54px] w-[54px] shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--ivory)] text-[25px] leading-none text-[var(--brown)] transition-colors hover:border-[var(--gold)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)] disabled:cursor-not-allowed disabled:opacity-50"
               aria-label={`Add ${product.name} to cart`}
               onClick={() => addItem(product.id)}
               disabled={outOfStock}
             >
-              Add to cart
-            </button>
-            <button
-              type="button"
-              className={featured
-                ? 'min-h-8 whitespace-nowrap rounded-full border border-[var(--brown)] bg-[var(--brown)] px-1 text-[7px] font-medium uppercase tracking-wide text-[var(--ivory)] transition-colors hover:border-[var(--warm)] hover:bg-[var(--warm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)] disabled:cursor-not-allowed disabled:opacity-50 sm:text-[8px]'
-                : 'min-h-8 whitespace-nowrap rounded border border-[var(--brown)] bg-[var(--brown)] px-1 text-[9px] font-medium text-[var(--ivory)] transition-colors hover:border-[var(--warm)] hover:bg-[var(--warm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)] disabled:cursor-not-allowed disabled:opacity-50 sm:text-[10px]'
-              }
-              aria-label={`Order ${product.name} now`}
-              onClick={() =>
-                navigate(`/checkout?productId=${encodeURIComponent(product.id)}`)
-              }
-              disabled={outOfStock}
-            >
-              Order now
+              +
             </button>
           </div>
-        </div>
+        ) : (
+          <div className="space-y-2 px-2 pb-2 pt-2 sm:px-3 sm:pb-2.5">
+            {price}
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                className="min-h-8 whitespace-nowrap rounded border border-[var(--line)] px-1 text-[9px] font-medium text-[var(--brown)] transition-colors hover:border-[var(--warm)] hover:text-[var(--warm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)] disabled:cursor-not-allowed disabled:opacity-50 sm:text-[10px]"
+                aria-label={`Add ${product.name} to cart`}
+                onClick={() => addItem(product.id)}
+                disabled={outOfStock}
+              >
+                Add to cart
+              </button>
+              <button
+                type="button"
+                className="min-h-8 whitespace-nowrap rounded border border-[var(--brown)] bg-[var(--brown)] px-1 text-[9px] font-medium text-[var(--ivory)] transition-colors hover:border-[var(--warm)] hover:bg-[var(--warm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)] disabled:cursor-not-allowed disabled:opacity-50 sm:text-[10px]"
+                aria-label={`Order ${product.name} now`}
+                onClick={() =>
+                  navigate(`/checkout?productId=${encodeURIComponent(product.id)}`)
+                }
+                disabled={outOfStock}
+              >
+                Order now
+              </button>
+            </div>
+          </div>
+        )}
         {outOfStock && (
           <p className="px-2 pb-2 text-xs font-medium text-red-700 sm:px-3">
             Out of stock

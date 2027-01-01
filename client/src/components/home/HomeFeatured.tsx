@@ -38,7 +38,7 @@ export default function HomeFeatured({
       />
       <Link
         to="/shop"
-        className="mt-7 inline-flex min-h-[49px] items-center justify-center gap-3 rounded-[7px] border border-[var(--brown)] bg-transparent px-[22px] py-0 text-[10px] font-semibold uppercase tracking-[0.11em] text-[var(--brown)] transition-[transform,background,color] hover:-translate-y-0.5 hover:bg-[var(--brown)] hover:text-[var(--ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)] focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]"
+        className="mt-7 inline-flex min-h-[49px] items-center justify-center gap-3 rounded-none border border-[var(--brown)] bg-transparent px-[22px] py-0 text-[10px] font-semibold uppercase tracking-[0.11em] text-[var(--brown)] transition-[transform,background,color] hover:-translate-y-0.5 hover:bg-[var(--brown)] hover:text-[var(--ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--warm)] focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.98]"
       >
         View all sarees
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
