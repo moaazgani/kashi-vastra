@@ -15,7 +15,6 @@ export default function Footer() {
           <strong>EXPLORE</strong>
           <Link to="/">Home</Link>
           <Link to="/shop">Shop all</Link>
-          <Link to="/cart">Cart</Link>
         </div>
         <div>
           <strong>ACCOUNT</strong>

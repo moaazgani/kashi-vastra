@@ -104,6 +104,7 @@ export default function Header() {
           <nav className="desktop-nav" aria-label="Main navigation">
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/shop">Shop</NavLink>
+            <NavLink to="/orders">My Orders</NavLink>
             {user?.role === 'ADMIN' && <NavLink to="/admin">Admin</NavLink>}
           </nav>
           <Link className="brand" to="/">
@@ -121,7 +122,11 @@ export default function Header() {
                 <button className="icon-btn" type="button" onClick={handleLogout} disabled={loggingOut} aria-label={loggingOut ? 'Logging out' : `Log out ${user.name}`}><Icon name="user" /></button>
               )}
             </div>
-            <Link className="icon-btn cart-btn" to="/cart" aria-label={`Open cart, ${itemCount} items`}>
+            <Link
+              className="icon-btn cart-btn"
+              to="/cart"
+              aria-label={`Open cart, ${itemCount} items`}
+            >
               <Icon name="bag" />
               {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
             </Link>

@@ -3,12 +3,7 @@ import Button from '../components/ui/Button'
 import ProductImage from '../components/product/ProductImage'
 import { useProducts } from '../hooks/useProducts'
 import useCart from '../hooks/useCart'
-
-const priceFormatter = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  maximumFractionDigits: 0,
-})
+import { formatCurrency } from '../utils/formatCurrency'
 
 export default function Cart() {
   const { items, removeItem, updateQuantity } = useCart()
@@ -81,7 +76,7 @@ export default function Cart() {
                       <div className="min-w-0">
                         {product.category && <span className="text-[8px] uppercase tracking-[0.1em] text-[var(--warm)]">{product.category}</span>}
                         <h2 className="cart-item-name my-[7px] text-[17px] font-medium text-[var(--brown)] md:text-[22px]">{product.name}</h2>
-                        <small className="text-[9px] text-[var(--muted)]">{priceFormatter.format(product.price)} each</small>
+                        <small className="text-[9px] text-[var(--muted)]">{formatCurrency(product.price)} each</small>
                         <div role="group" aria-label={`Quantity for ${product.name}`} className="mt-[15px] flex h-[30px] w-[89px] border border-[var(--line)]">
                           <button type="button" className="grid w-[30px] place-items-center text-[var(--brown)] disabled:opacity-40" aria-label={`Decrease ${product.name} quantity`} disabled={item.quantity <= 1} onClick={() => updateQuantity(item.productId, item.quantity - 1)}>−</button>
                           <span className="grid flex-1 place-items-center text-[10px]">{item.quantity}</span>
@@ -96,7 +91,7 @@ export default function Cart() {
                     <button type="button" className="p-1 text-[var(--muted)] hover:text-[var(--brown)]" aria-label={`Remove ${product?.name ?? 'unavailable product'}`} onClick={() => removeItem(item.productId)}>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
                     </button>
-                    {product && <strong className="whitespace-nowrap text-[11px] font-medium text-[var(--brown)]">{priceFormatter.format(product.price * item.quantity)}</strong>}
+                    {product && <strong className="whitespace-nowrap text-[11px] font-medium text-[var(--brown)]">{formatCurrency(product.price * item.quantity)}</strong>}
                   </div>
                 </li>
               )
@@ -109,14 +104,14 @@ export default function Cart() {
         <aside className="h-fit bg-[var(--ivory)] p-5 shadow-[var(--shadow)] md:sticky md:top-[120px] md:p-8">
           <span className="mb-4 inline-block text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--warm)]">Order summary</span>
           <div className="flex justify-between py-[9px] text-[11px]">
-            <span>Subtotal</span><strong>{priceFormatter.format(subtotal)}</strong>
+            <span>Subtotal</span><strong>{formatCurrency(subtotal)}</strong>
           </div>
           <div className="cart-summary-total mt-2 flex justify-between border-t border-[var(--line)] pt-[18px] text-lg">
-            <span>Total</span><strong>{priceFormatter.format(subtotal)}</strong>
+            <span>Total</span><strong>{formatCurrency(subtotal)}</strong>
           </div>
-          <button type="button" disabled className="mt-6 min-h-[49px] w-full cursor-not-allowed rounded-[7px] bg-[var(--warm)] px-4 text-[10px] font-semibold uppercase tracking-[0.11em] text-[var(--ivory)] opacity-50">
-            Checkout coming soon
-          </button>
+          <Link to="/checkout" className="mt-6 flex min-h-[49px] w-full items-center justify-center rounded-[7px] bg-[var(--warm)] px-4 text-[10px] font-semibold uppercase tracking-[0.11em] text-[var(--ivory)] transition-colors hover:bg-[var(--brown)] focus-visible:outline-2 focus-visible:outline-[var(--warm)] focus-visible:outline-offset-[3px]">
+            Checkout
+          </Link>
         </aside>
       </div>
     </main>

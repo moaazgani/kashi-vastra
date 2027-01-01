@@ -93,6 +93,7 @@ model Order {
   totalAmount          Decimal       @db.Decimal(12, 2)
   orderStatus          OrderStatus   @default(PENDING)
   paymentStatus        PaymentStatus @default(PENDING)
+  utr                  String?
   shippingName         String
   shippingPhone        String
   shippingAddressLine1 String

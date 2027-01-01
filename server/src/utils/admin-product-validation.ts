@@ -183,12 +183,18 @@ export function parseCreateProductInput(
 
   const name = readName(value.name)
   const price = readPrice(value.price)
+  const stock = readStock(value.stock)
   const optionalFields = parseOptionalFields(value)
-  if (name === null || price === null || optionalFields === null) {
+  if (
+    name === null ||
+    price === null ||
+    stock === null ||
+    optionalFields === null
+  ) {
     return null
   }
 
-  return { name, price, ...optionalFields }
+  return { ...optionalFields, name, price, stock }
 }
 
 export function parseUpdateProductInput(

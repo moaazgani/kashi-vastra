@@ -1,12 +1,15 @@
 import { useState, type FormEvent } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Button from '../components/ui/Button'
 import Input from '../components/ui/Input'
 import useAuth from '../hooks/useAuth'
+import { getCheckoutReturnTo } from '../utils/checkout-navigation'
 
 export default function Register() {
   const { register, loading: sessionLoading, sessionError, user } = useAuth()
+  const location = useLocation()
   const navigate = useNavigate()
+  const returnTo = getCheckoutReturnTo(location.state)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -23,7 +26,10 @@ export default function Register() {
 
   if (user !== null) {
     return (
-      <Navigate to={user.role === 'ADMIN' ? '/admin' : '/'} replace />
+      <Navigate
+        to={returnTo ?? (user.role === 'ADMIN' ? '/admin' : '/')}
+        replace
+      />
     )
   }
 
@@ -34,7 +40,7 @@ export default function Register() {
 
     try {
       await register({ name, email, password })
-      navigate('/', { replace: true })
+      navigate(returnTo ?? '/', { replace: true })
     } catch (registrationError: unknown) {
       setError(
         registrationError instanceof Error
@@ -103,6 +109,7 @@ export default function Register() {
         Already have an account?{' '}
         <Link
           to="/login"
+          state={returnTo === null ? undefined : { returnTo }}
           className="font-medium text-[var(--gold)] underline underline-offset-4"
         >
           Log in

@@ -13,9 +13,11 @@ export interface OptionalProductFields {
   badge?: string | null
 }
 
-export interface CreateProductInput extends OptionalProductFields {
+export interface CreateProductInput
+  extends Omit<OptionalProductFields, 'stock'> {
   name: string
   price: number
+  stock: number
 }
 
 export type UpdateProductInput = Partial<CreateProductInput>

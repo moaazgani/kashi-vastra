@@ -1,8 +1,8 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import Button from '../components/ui/Button'
 import ProductImage from '../components/product/ProductImage'
-import { useProduct } from '../hooks/useProducts'
 import useCart from '../hooks/useCart'
+import { useProduct } from '../hooks/useProducts'
 
 const priceFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -12,6 +12,7 @@ const priceFormatter = new Intl.NumberFormat('en-IN', {
 
 export default function ProductDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const { addItem } = useCart()
   const { product, loading, error, retry } = useProduct(id)
 
@@ -135,13 +136,27 @@ export default function ProductDetail() {
           {product.stock === 0 && (
             <p className="font-medium text-red-700">Out of stock</p>
           )}
-          <Button
-            type="button"
-            onClick={() => addItem(product.id)}
-            disabled={product.stock === 0}
-          >
-            Add to cart
-          </Button>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button
+              type="button"
+              variant="outline"
+              className="flex-1"
+              onClick={() => addItem(product.id)}
+              disabled={product.stock === 0}
+            >
+              Add to cart
+            </Button>
+            <Button
+              type="button"
+              className="flex-1"
+              onClick={() =>
+                navigate(`/checkout?productId=${encodeURIComponent(product.id)}`)
+              }
+              disabled={product.stock === 0}
+            >
+              Order now
+            </Button>
+          </div>
         </div>
       </div>
     </section>

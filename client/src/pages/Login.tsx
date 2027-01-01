@@ -1,12 +1,15 @@
 import { useState, type FormEvent } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Button from '../components/ui/Button'
 import Input from '../components/ui/Input'
 import useAuth from '../hooks/useAuth'
+import { getCheckoutReturnTo } from '../utils/checkout-navigation'
 
 export default function Login() {
   const { login, loading: sessionLoading, sessionError, user } = useAuth()
+  const location = useLocation()
   const navigate = useNavigate()
+  const returnTo = getCheckoutReturnTo(location.state)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -22,7 +25,10 @@ export default function Login() {
 
   if (user !== null) {
     return (
-      <Navigate to={user.role === 'ADMIN' ? '/admin' : '/'} replace />
+      <Navigate
+        to={returnTo ?? (user.role === 'ADMIN' ? '/admin' : '/')}
+        replace
+      />
     )
   }
 
@@ -33,9 +39,10 @@ export default function Login() {
 
     try {
       const authenticatedUser = await login({ email, password })
-      navigate(authenticatedUser.role === 'ADMIN' ? '/admin' : '/', {
-        replace: true,
-      })
+      navigate(
+        returnTo ?? (authenticatedUser.role === 'ADMIN' ? '/admin' : '/'),
+        { replace: true },
+      )
     } catch (loginError: unknown) {
       setError(
         loginError instanceof Error
@@ -91,6 +98,7 @@ export default function Login() {
         New to Kashi Vastra?{' '}
         <Link
           to="/register"
+          state={returnTo === null ? undefined : { returnTo }}
           className="font-medium text-[var(--gold)] underline underline-offset-4"
         >
           Create an account

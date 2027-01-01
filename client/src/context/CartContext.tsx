@@ -124,6 +124,10 @@ export function CartProvider({ children }: CartProviderProps) {
     )
   }
 
+  const clearCart = () => {
+    setItems([])
+  }
+
   const itemCount = items.reduce(
     (count, item) =>
       Math.min(Number.MAX_SAFE_INTEGER, count + item.quantity),
@@ -132,7 +136,7 @@ export function CartProvider({ children }: CartProviderProps) {
 
   return (
     <CartContext.Provider
-      value={{ items, itemCount, addItem, removeItem, updateQuantity }}
+      value={{ items, itemCount, addItem, removeItem, updateQuantity, clearCart }}
     >
       {children}
     </CartContext.Provider>

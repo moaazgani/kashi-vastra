@@ -8,17 +8,22 @@ import {
 } from '../services/admin.service'
 import type { Product, ProductInput } from '../types/product'
 import { useProducts } from '../hooks/useProducts'
+import AdminOrders from '../components/admin/AdminOrders'
 
 export default function Admin() {
   const { products, loading, error, retry } = useProducts()
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
   const [formRevision, setFormRevision] = useState(0)
 
-  async function saveProduct(product: ProductInput) {
+  async function saveProduct(product: ProductInput, stockEdited: boolean) {
     if (editingProduct === null) {
       await createProduct(product)
     } else {
-      await updateProduct(editingProduct.id, product)
+      const { stock: _stock, ...productWithoutStock } = product
+      await updateProduct(
+        editingProduct.id,
+        stockEdited ? product : productWithoutStock,
+      )
     }
 
     setEditingProduct(null)
@@ -57,6 +62,7 @@ export default function Admin() {
         onDelete={removeProduct}
         onRefresh={retry}
       />
+      <AdminOrders onStockRestored={retry} />
     </section>
   )
 }

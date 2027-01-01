@@ -10,7 +10,7 @@ import ProductImagePicker from './ProductImagePicker'
 
 interface ProductFormProps {
   product?: Product | null
-  onSave: (product: ProductInput) => Promise<void>
+  onSave: (product: ProductInput, stockEdited: boolean) => Promise<void>
   onCancel?: () => void
 }
 
@@ -145,11 +145,15 @@ export default function ProductForm({
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [requestError, setRequestError] = useState<string | null>(null)
   const [missingFields, setMissingFields] = useState<string[]>([])
+  const [stockEdited, setStockEdited] = useState(false)
   const [imageUploading, setImageUploading] = useState(false)
   const [saving, setSaving] = useState(false)
 
   function updateField(field: keyof ProductFormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }))
+    if (field === 'stock') {
+      setStockEdited(true)
+    }
     setFieldErrors((current) => ({ ...current, [field]: undefined }))
     setRequestError(null)
   }
@@ -226,7 +230,7 @@ export default function ProductForm({
     setSaving(true)
     setRequestError(null)
     try {
-      await onSave(buildProductInput())
+      await onSave(buildProductInput(), stockEdited)
       setMissingFields([])
     } catch (error: unknown) {
       setRequestError(
