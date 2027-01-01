@@ -105,6 +105,7 @@ export default function Header() {
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/shop">Shop</NavLink>
             <NavLink to="/orders">My Orders</NavLink>
+            {user !== null && <NavLink to="/profile">Profile</NavLink>}
             {user?.role === 'ADMIN' && <NavLink to="/admin">Admin</NavLink>}
           </nav>
           <Link className="brand" to="/">

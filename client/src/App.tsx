@@ -12,6 +12,7 @@ import MyOrders from './pages/MyOrders'
 import OrderPlaced from './pages/OrderPlaced'
 import PaymentPage from './pages/PaymentPage'
 import ProductDetail from './pages/ProductDetail'
+import Profile from './pages/Profile'
 import Register from './pages/Register'
 import Shop from './pages/Shop'
 
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/checkout/payment/:orderId" element={<PaymentPage />} />
           <Route path="/order-placed" element={<OrderPlaced />} />
           <Route path="/orders" element={<MyOrders />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route

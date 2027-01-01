@@ -10,6 +10,7 @@ export function getCheckoutReturnTo(value: unknown): string | null {
 
   const { returnTo } = value
   return (
+    returnTo === '/profile' ||
     returnTo === '/checkout' ||
     returnTo === '/orders' ||
     /^\/checkout\?productId=[a-z0-9]+(?:-[a-z0-9]+)*$/.test(returnTo) ||

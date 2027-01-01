@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import useAuth from '../../hooks/useAuth'
 
 type IconName = 'home' | 'shop' | 'orders' | 'profile'
 
@@ -15,6 +16,7 @@ function Icon({ name }: { name: IconName }) {
 
 export default function BottomNav() {
   const { pathname } = useLocation()
+  const { user } = useAuth()
   const shopActive = pathname === '/shop' || pathname.startsWith('/product/')
 
   return (
@@ -31,7 +33,7 @@ export default function BottomNav() {
         <Icon name="orders" />
         <span>My Orders</span>
       </NavLink>
-      <NavLink to="/login" className={({ isActive }) => `bottom-nav-link${isActive ? ' active' : ''}`}>
+      <NavLink to={user === null ? '/login' : '/profile'} className={({ isActive }) => `bottom-nav-link${isActive ? ' active' : ''}`}>
         <Icon name="profile" />
         <span>Profile</span>
       </NavLink>

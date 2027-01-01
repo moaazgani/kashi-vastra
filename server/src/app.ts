@@ -11,6 +11,7 @@ import databaseRoutes from './routes/database.routes.js'
 import productsRoutes from './routes/products.routes.js'
 import ordersRoutes from './routes/orders.routes.js'
 import adminOrdersRoutes from './routes/admin-orders.routes.js'
+import profileRoutes from './routes/profile.routes.js'
 
 const app = express();
 app.set('trust proxy', 1);
@@ -26,6 +27,7 @@ app.get('/api/health', (_request, response) => {
 
 app.use('/api/database', databaseRoutes)
 app.use('/api/auth', authRoutes)
+app.use('/api/profile', profileRoutes)
 app.use('/api/admin/products', adminProductsRoutes)
 app.use('/api/admin/orders', adminOrdersRoutes)
 app.use('/api/admin/product-images', adminProductImagesRoutes)
