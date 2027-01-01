@@ -5,7 +5,7 @@ import ProductGrid from '../components/product/ProductGrid'
 import { useProducts } from '../hooks/useProducts'
 import { PRODUCT_CATEGORIES, type Category } from '../types/product'
 
-type ShopCategory = Category | 'All' | 'Luxury'
+type ShopCategory = Category | 'All'
 type ProductSort = 'featured' | 'price-asc' | 'newest'
 
 export default function Shop() {
@@ -15,13 +15,9 @@ export default function Shop() {
   const normalizedSearch = searchQuery.toLowerCase()
   const categoryParam = searchParams.get('category')
   const selectedCategory: ShopCategory =
-    categoryParam === 'Luxury'
-      ? 'Luxury'
-      : PRODUCT_CATEGORIES.find((category) => category === categoryParam) ?? 'All'
+    PRODUCT_CATEGORIES.find((category) => category === categoryParam) ?? 'All'
   const { products, loading, error } = useProducts(
-    selectedCategory === 'All' || selectedCategory === 'Luxury'
-      ? undefined
-      : selectedCategory,
+    selectedCategory === 'All' ? undefined : selectedCategory,
   )
 
   const changeCategory = (category: ShopCategory) => {
@@ -33,14 +29,12 @@ export default function Shop() {
 
   const filteredProducts = products
     .filter((product) => {
-      const matchesCategory =
-        selectedCategory !== 'Luxury' || product.price >= 22000
       const matchesSearch =
         normalizedSearch === '' ||
         [product.name, product.category, product.color, product.description].some(
           (field) => field?.toLowerCase().includes(normalizedSearch) ?? false,
         )
-      return matchesCategory && matchesSearch
+      return matchesSearch
     })
     .sort((first, second) => {
       if (sort === 'price-asc') return first.price - second.price
@@ -63,7 +57,7 @@ export default function Shop() {
           Shop by category
         </h1>
         <div role="group" aria-labelledby="shop-categories" className="flex w-full flex-nowrap gap-2 overflow-x-auto pb-2">
-          {(['All', ...PRODUCT_CATEGORIES, 'Luxury'] as ShopCategory[]).map((category) => (
+          {(['All', ...PRODUCT_CATEGORIES] as ShopCategory[]).map((category) => (
             <button
               key={category}
               type="button"

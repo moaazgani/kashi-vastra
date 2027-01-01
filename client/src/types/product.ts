@@ -1,9 +1,10 @@
 export const PRODUCT_CATEGORIES = [
-  'Katan Silk',
-  'Bridal',
-  'Georgette',
+  'Mashru katan',
+  'Organza(Kora)',
   'Tissue',
-  'Kora Organza',
+  'Pure katan',
+  'Georgette',
+  'Shattir',
 ] as const
 
 export type Category = (typeof PRODUCT_CATEGORIES)[number]

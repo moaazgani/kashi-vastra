@@ -20,17 +20,15 @@ export function toProductResponse(product: {
   care: string | null
   badge: string | null
 }): ProductResponse {
-  if (product.category !== null && !isProductCategory(product.category)) {
-    throw new Error(`Unknown product category: ${product.category}`)
-  }
-
   return {
     id: product.slug,
     name: product.name,
     price: product.price,
     stock: product.stock,
     createdAt: product.createdAt.toISOString(),
-    ...(product.category === null ? {} : { category: product.category }),
+    ...(product.category === null || !isProductCategory(product.category)
+      ? {}
+      : { category: product.category }),
     ...(product.color === null ? {} : { color: product.color }),
     ...(product.image === null ? {} : { image: product.image }),
     ...(product.description === null

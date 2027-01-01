@@ -21,7 +21,18 @@ export default function Header() {
   const [logoutError, setLogoutError] = useState<string | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  const [isScrolled, setIsScrolled] = useState(false)
   const searchFormRef = useRef<HTMLFormElement>(null)
+
+  useEffect(() => {
+    function updateScrolledState() {
+      setIsScrolled(window.scrollY > 24)
+    }
+
+    window.addEventListener('scroll', updateScrolledState, { passive: true })
+    updateScrolledState()
+    return () => window.removeEventListener('scroll', updateScrolledState)
+  }, [])
 
   useEffect(() => {
     if (!searchOpen) return
@@ -85,7 +96,7 @@ export default function Header() {
   return (
     <>
       <div className="announcement">Free shipping across India Prepaid orders only</div>
-      <header className="header">
+      <header className={`header${isScrolled ? ' header-scrolled' : ''}`}>
         <div className="header-inner">
           <div className="mobile-leading">
             <button className="icon-btn mobile-search" type="button" onClick={toggleSearch} aria-label={searchOpen ? 'Close search' : 'Open search'} aria-expanded={searchOpen} aria-controls="header-search"><Icon name="search" /></button>

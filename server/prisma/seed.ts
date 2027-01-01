@@ -24,7 +24,7 @@ const products: SeedProduct[] = [
     id: 'katan-silk-ruby',
     name: 'Ruby Katan Silk Saree',
     price: 18999,
-    category: 'Katan Silk',
+    category: 'Pure katan',
     color: 'Ruby red',
     image:
       'https://placehold.co/600x800/F2E1BA/94651F?text=Ruby+Katan+Silk',
@@ -40,7 +40,7 @@ const products: SeedProduct[] = [
     id: 'katan-silk-emerald',
     name: 'Emerald Buti Katan Saree',
     price: 17499,
-    category: 'Katan Silk',
+    category: 'Pure katan',
     color: 'Emerald green',
     image:
       'https://placehold.co/600x800/F2E1BA/94651F?text=Emerald+Katan+Silk',
@@ -55,7 +55,6 @@ const products: SeedProduct[] = [
     id: 'bridal-red-gold',
     name: 'Rani Red Bridal Brocade Saree',
     price: 32999,
-    category: 'Bridal',
     color: 'Rani red',
     image:
       'https://placehold.co/600x800/F2E1BA/94651F?text=Red+Bridal+Brocade',
@@ -71,7 +70,6 @@ const products: SeedProduct[] = [
     id: 'bridal-maroon',
     name: 'Maroon Zari Bridal Saree',
     price: 35999,
-    category: 'Bridal',
     color: 'Maroon',
     image:
       'https://placehold.co/600x800/F2E1BA/94651F?text=Maroon+Bridal+Saree',
@@ -145,7 +143,7 @@ const products: SeedProduct[] = [
     id: 'kora-organza-lavender',
     name: 'Lavender Kora Organza Saree',
     price: 11999,
-    category: 'Kora Organza',
+    category: 'Organza(Kora)',
     color: 'Lavender',
     image:
       'https://placehold.co/600x800/F2E1BA/94651F?text=Lavender+Kora+Organza',
@@ -160,7 +158,7 @@ const products: SeedProduct[] = [
     id: 'kora-organza-yellow',
     name: 'Sunshine Kora Organza Saree',
     price: 12499,
-    category: 'Kora Organza',
+    category: 'Organza(Kora)',
     color: 'Sunshine yellow',
     image:
       'https://placehold.co/600x800/F2E1BA/94651F?text=Yellow+Kora+Organza',

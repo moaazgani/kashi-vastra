@@ -11,11 +11,12 @@ interface HomeCategoriesProps {
 }
 
 const categoryDisplayOrder: Category[] = [
-  'Katan Silk',
-  'Georgette',
+  'Mashru katan',
+  'Organza(Kora)',
   'Tissue',
-  'Kora Organza',
-  'Bridal',
+  'Pure katan',
+  'Georgette',
+  'Shattir',
 ]
 
 export default function HomeCategories({ products }: HomeCategoriesProps) {

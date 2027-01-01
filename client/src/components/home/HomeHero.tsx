@@ -14,12 +14,13 @@ export default function HomeHero(_props: HomeHeroProps) {
           <span className="h-px w-9 bg-[var(--gold)]" aria-hidden="true" />
           From our family in Varanasi
         </p>
-        <h1 className="home-hero-title my-4 text-center text-[clamp(2.5rem,8vw,4.5rem)] leading-[1.05] tracking-[-0.045em] text-[var(--brown)] lg:text-left lg:text-[clamp(2.5rem,4.5vw,4.5rem)]">
-          Banarasi
-          <br />
-          sarees,
-          <br />
-          <span className="whitespace-nowrap italic text-[var(--warm)]">
+        <h1 className="home-hero-title my-4 text-center text-[clamp(2.1rem,9vw,4.5rem)] leading-[1.05] tracking-[-0.045em] text-[var(--brown)] lg:text-left lg:text-[clamp(2.5rem,5.5vw,5.5rem)]">
+          <span className="whitespace-nowrap lg:hidden">Banarasi sarees,</span>
+          <span className="hidden lg:block">
+            <span className="block whitespace-nowrap">Banarasi</span>
+            <span className="block whitespace-nowrap">sarees,</span>
+          </span>
+          <span className="block whitespace-nowrap italic text-[var(--warm)]">
             woven to keep.
           </span>
         </h1>
