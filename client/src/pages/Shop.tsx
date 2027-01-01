@@ -54,7 +54,7 @@ export default function Shop() {
     <main className="shop-page -mx-4 -mt-7 min-h-[65vh] max-w-[1260px] bg-[var(--cream)] px-3 pb-20 pt-0 sm:mx-auto sm:mt-0 sm:px-6 md:px-10 md:pb-8 md:pt-1">
       <section aria-labelledby="shop-categories" className="mb-5">
         <h1 id="shop-categories" className="shop-page-heading mb-4 text-3xl leading-tight text-[var(--brown)] md:text-4xl">
-          Shop by category
+          Shop by weave
         </h1>
         <div role="group" aria-labelledby="shop-categories" className="flex w-full flex-nowrap gap-2 overflow-x-auto pb-2">
           {(['All', ...PRODUCT_CATEGORIES] as ShopCategory[]).map((category) => (

@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom'
+import georgetteImage from '../../assets/georgette.jpg'
+import mashruImage from '../../assets/mashru.jpg'
+import organzaImage from '../../assets/oraganza.jpg'
+import pureKatanImage from '../../assets/pure.katan.jpg'
+import tissueImage from '../../assets/tissue.jpg'
 import ProductImage from '../product/ProductImage'
 import {
-  PRODUCT_CATEGORIES,
   type Category,
   type Product,
 } from '../../types/product'
@@ -11,29 +15,32 @@ interface HomeCategoriesProps {
 }
 
 const categoryDisplayOrder: Category[] = [
-  'Mashru katan',
-  'Organza(Kora)',
-  'Tissue',
   'Pure katan',
   'Georgette',
-  'Shattir',
+  'Tissue',
+  'Organza(Kora)',
+  'Mashru katan',
 ]
 
+const categoryImages: Partial<Record<Category, string>> = {
+  'Mashru katan': mashruImage,
+  'Organza(Kora)': organzaImage,
+  Tissue: tissueImage,
+  'Pure katan': pureKatanImage,
+  Georgette: georgetteImage,
+}
+
 export default function HomeCategories({ products }: HomeCategoriesProps) {
-  const categories = [...PRODUCT_CATEGORIES]
-    .sort(
-      (first, second) =>
-        categoryDisplayOrder.indexOf(first) -
-        categoryDisplayOrder.indexOf(second),
-    )
-    .map((category, index) => ({
-      category,
-      index,
-      image: products.find(
+  const categories = categoryDisplayOrder.map((category, index) => ({
+    category,
+    index,
+    image:
+      categoryImages[category] ??
+      products.find(
         (product) =>
           product.category === category && product.image !== undefined,
       )?.image,
-    }))
+  }))
 
   return (
     <section
@@ -42,11 +49,11 @@ export default function HomeCategories({ products }: HomeCategoriesProps) {
     >
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--warm)] sm:text-xs">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--warm)] sm:text-sm">
             The Banaras edit
           </p>
-          <h2 className="mt-1 font-serif text-4xl leading-tight tracking-[-0.03em] text-[var(--brown)] sm:text-5xl">
-            Shop by category
+          <h2 className="mt-1 font-serif text-5xl leading-tight tracking-[-0.03em] text-[var(--brown)] sm:text-6xl">
+            Shop by weave
           </h2>
         </div>
         <p className="max-w-xs text-xs leading-5 text-[var(--muted)] sm:mb-1">
