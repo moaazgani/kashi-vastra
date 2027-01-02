@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import useAuth from '../../hooks/useAuth'
+import ContactUs from './ContactUs'
 
 export default function Footer() {
   const { user } = useAuth()
@@ -10,11 +11,15 @@ export default function Footer() {
         <h2>KASHI VASTRA</h2>
         <p>Banarasi sarees from Varanasi.</p>
       </div>
+        <ContactUs />
       <div className="footer-links">
         <div>
           <strong>EXPLORE</strong>
           <Link to="/">Home</Link>
           <Link to="/shop">Shop all</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/shipping-returns">Shipping &amp; Returns</Link>
         </div>
         <div>
           <strong>ACCOUNT</strong>
@@ -30,11 +35,6 @@ export default function Footer() {
             </>
           )}
         </div>
-      </div>
-      <div className="footer-contact">
-        <strong>CONTACT</strong>
-        <p>Varanasi, Uttar Pradesh</p>
-        <span>Kashi Vastra</span>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Kashi Vastra</span>

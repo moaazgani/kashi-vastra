@@ -12,9 +12,12 @@ import MyOrders from './pages/MyOrders'
 import OrderPlaced from './pages/OrderPlaced'
 import PaymentPage from './pages/PaymentPage'
 import ProductDetail from './pages/ProductDetail'
+import Privacy from './pages/Privacy'
 import Profile from './pages/Profile'
 import Register from './pages/Register'
+import ShippingReturns from './pages/ShippingReturns'
 import Shop from './pages/Shop'
+import Terms from './pages/Terms'
 
 export default function App() {
   return (
@@ -33,6 +36,9 @@ export default function App() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/shipping-returns" element={<ShippingReturns />} />
           <Route
             path="/admin"
             element={
